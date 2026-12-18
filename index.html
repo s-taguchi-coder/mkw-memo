@@ -1,0 +1,1577 @@
+<!-- Output: html --><!-- Filename: マリオカートワールド_統合メモ＆テクニック練習 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MKW 戦績メモ ＆ テクニック練習</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --surface-3: #243352;
+      --border: #2e3f63;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --start: #38bdf8;
+      --start-bg: rgba(56, 189, 248, 0.16);
+      --goal: #fb7185;
+      --goal-bg: rgba(251, 113, 133, 0.16);
+      --both: #a78bfa;
+      --both-bg: rgba(167, 139, 250, 0.18);
+      --thunder: #facc15;
+      --thunder-bg: rgba(250, 204, 21, 0.16);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --gold: #fbbf24;
+      --silver: #cbd5e1;
+      --bronze: #d97706;
+      --top-rank: #4ade80;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 14px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.2rem; font-weight: 700; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .main-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .main-tab-btn {
+      background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 18px; font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .main-tab-btn.active { background: var(--start); color: #0b1120; border-color: var(--start); }
+
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .section-title {
+      font-size: 0.92rem; font-weight: 700; color: var(--text); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1px solid var(--border); border-radius: 7px; padding: 7px 12px; font-size: 0.84rem;
+      font-weight: 600; cursor: pointer; transition: all 0.14s; background: var(--surface-2); color: var(--text); text-decoration: none;
+    }
+    .btn:hover { border-color: var(--text-muted); background: var(--surface-3); }
+    .btn-primary { background: var(--start); color: #0b1120; border-color: var(--start); }
+    .btn-primary:hover { background: #0ea5e9; border-color: #0ea5e9; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
+    .btn-danger { color: var(--danger); background: transparent; border-color: transparent; }
+    .btn-danger:hover { background: var(--danger-bg); border-color: var(--danger); }
+
+    input[type="text"], input[type="number"], input[type="date"], input[type="search"], textarea, select {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 8px 10px; font-size: 0.9rem; outline: none; font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--start); }
+
+    .main-grid { display: grid; grid-template-columns: 1.28fr 1fr; gap: 14px; align-items: start; }
+    .route-banner {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .route-slot { flex: 1; min-width: 120px; display: flex; flex-direction: column; gap: 2px; }
+    .route-slot-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .route-slot-label.start { color: var(--start); }
+    .route-slot-label.goal { color: var(--goal); }
+    .route-slot-val { font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .route-arrow { font-size: 1.1rem; color: var(--text-muted); font-weight: 700; }
+
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .cat-tab { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .cat-tab.active { background: var(--start-bg); color: var(--start); border-color: var(--start); }
+
+    .map-toolbar { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .map-toolbar input[type="search"] { flex: 1; min-width: 160px; }
+
+    .world-map {
+      position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-height: 460px; overflow-y: auto;
+    }
+
+    .course-node {
+      position: relative; background: var(--surface-2); border: 2px solid var(--border); border-radius: 8px;
+      padding: 0; overflow: hidden; text-align: center; cursor: pointer; transition: all 0.12s; display: flex; flex-direction: column; user-select: none;
+    }
+    .course-node:hover { border-color: var(--text-muted); transform: translateY(-2px); }
+    .course-node.dimmed { opacity: 0.2; }
+    .course-node.is-start { border-color: var(--start); box-shadow: 0 0 10px rgba(56, 189, 248, 0.35); }
+    .course-node.is-goal { border-color: var(--goal); box-shadow: 0 0 10px rgba(251, 113, 133, 0.35); }
+    .course-node.is-both { border-color: var(--both); box-shadow: 0 0 10px rgba(167, 139, 250, 0.38); }
+
+    .node-thumb {
+      width: 100%; height: 36px; display: flex; align-items: center; justify-content: center;
+      position: relative; font-size: 1.15rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .node-thumb-ver {
+      position: absolute; bottom: 2px; left: 4px; font-size: 0.56rem; font-weight: 800;
+      padding: 0 4px; border-radius: 3px; background: rgba(11, 17, 32, 0.72); color: var(--thunder);
+    }
+    .node-thumb-ver.sfc { color: var(--start); }
+    .node-body { padding: 5px 4px 6px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
+    .node-name { font-size: 0.7rem; font-weight: 700; line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; }
+    .node-badge {
+      position: absolute; top: 3px; right: 3px; font-size: 0.6rem; font-weight: 800;
+      padding: 1px 5px; border-radius: 4px; color: #0b1120; z-index: 2;
+    }
+    .node-badge.start { background: var(--start); }
+    .node-badge.goal { background: var(--goal); }
+    .node-badge.both { background: var(--both); }
+    .node-meta { font-size: 0.6rem; color: var(--text-muted); margin-top: 2px; line-height: 1.2; }
+    .node-avg { color: var(--top-rank); font-weight: 700; }
+    .node-prog-bar { width: 100%; height: 4px; background: var(--bg); margin-top: 4px; border-radius: 2px; overflow: hidden; }
+    .node-prog-fill { height: 100%; background: var(--top-rank); }
+    .custom-course-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+    .thunder-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .timing-group { display: flex; gap: 4px; }
+    .timing-btn { padding: 4px 8px; font-size: 0.74rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text-muted); cursor: pointer; }
+    .timing-btn.active { background: var(--thunder-bg); color: var(--thunder); border-color: var(--thunder); font-weight: 700; }
+    .thunder-grid { display: flex; flex-direction: column; gap: 4px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+    .thunder-row { display: grid; grid-template-columns: 36px repeat(4, 1fr); gap: 4px; align-items: center; }
+    .lap-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+    .box-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 5px 3px; color: var(--text); font-size: 0.74rem; font-weight: 600; cursor: pointer; text-align: center; }
+    .box-btn:hover { border-color: var(--thunder); }
+    .box-btn.selected { background: var(--thunder); color: #0b1120; border-color: var(--thunder); font-weight: 800; }
+    .box-btn.heat-1 { background: rgba(250, 204, 21, 0.14); border-color: rgba(250, 204, 21, 0.4); }
+    .box-btn.heat-2 { background: rgba(250, 204, 21, 0.28); border-color: rgba(250, 204, 21, 0.7); }
+    .box-btn.heat-3 { background: rgba(251, 146, 60, 0.35); border-color: #fb923c; }
+    .box-btn.selected.heat-1, .box-btn.selected.heat-2, .box-btn.selected.heat-3 { background: var(--thunder); color: #0b1120; border-color: var(--thunder); }
+    .box-hist-count { font-size: 0.6rem; opacity: 0.88; margin-left: 2px; }
+
+    .selected-thunder-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; min-height: 26px; }
+    .thunder-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--thunder-bg); color: var(--thunder); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+
+    .rank-section { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .rank-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.82rem; font-weight: 700; }
+    .rank-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+    .rank-btn { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 5px 2px; color: var(--text); font-size: 0.75rem; font-weight: 600; cursor: pointer; text-align: center; }
+    .rank-btn:hover { border-color: var(--start); }
+    .rank-btn.selected { background: var(--start); color: #0b1120; border-color: var(--start); font-weight: 800; }
+    .rank-btn.rank-1.selected { background: var(--gold); border-color: var(--gold); }
+    .rank-btn.rank-2.selected { background: var(--silver); border-color: var(--silver); }
+    .rank-btn.rank-3.selected { background: var(--bronze); border-color: var(--bronze); color: #fff; }
+
+    .rank-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; padding: 2px 7px; border-radius: 5px; font-size: 0.76rem; font-weight: 800; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .rank-badge.r1 { background: rgba(251, 191, 36, 0.2); color: var(--gold); border-color: var(--gold); }
+    .rank-badge.r2 { background: rgba(203, 213, 225, 0.2); color: var(--silver); border-color: var(--silver); }
+    .rank-badge.r3 { background: rgba(217, 119, 6, 0.25); color: #fb923c; border-color: var(--bronze); }
+    .rank-badge.rtop { background: rgba(74, 222, 128, 0.15); color: var(--top-rank); border-color: rgba(74, 222, 128, 0.45); }
+    .rank-badge.rlow { background: var(--danger-bg); color: var(--danger); border-color: rgba(248, 113, 113, 0.4); }
+
+    .form-row { display: grid; grid-template-columns: 140px 1fr; gap: 8px; margin-top: 10px; }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); border-radius: 5px; padding: 3px 8px; font-size: 0.74rem; cursor: pointer; }
+    .chip:hover { color: var(--text); border-color: var(--start); }
+
+    .course-avg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 8px; }
+    .course-avg-card { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+    .course-avg-card:hover { border-color: var(--start); }
+    .course-avg-card.ta-warn { border-color: rgba(248, 113, 113, 0.45); background: linear-gradient(135deg, rgba(248, 113, 113, 0.06), var(--bg)); }
+    .course-avg-name { font-size: 0.8rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+    .course-avg-sub { font-size: 0.68rem; color: var(--text-muted); }
+    .ta-badge { display: inline-block; font-size: 0.64rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.4); margin-left: 4px; }
+    .course-avg-val { font-size: 0.88rem; font-weight: 800; color: var(--top-rank); white-space: nowrap; text-align: right; }
+    .course-avg-val.low { color: var(--danger); }
+    .course-avg-val.mid { color: var(--thunder); }
+
+    .thunder-stats-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+    .thunder-stats-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; }
+    .thunder-rate-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+    .rate-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+    .rate-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; }
+    .rate-pos { color: var(--thunder); }
+    .rate-pct { color: var(--text); }
+    .rate-sub { font-size: 0.68rem; color: var(--text-muted); }
+    .rate-bar-bg { height: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+    .rate-bar-fill { height: 100%; background: var(--thunder); border-radius: 3px; }
+
+    .preview-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .preview-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+    .preview-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 0.84rem; }
+    .preview-date { color: var(--text-muted); font-size: 0.76rem; font-weight: 600; }
+    .preview-route { font-weight: 700; color: var(--start); }
+
+    .route-filter-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .filter-bar input[type="search"] { flex: 1; min-width: 180px; }
+    .filter-bar select { width: auto; min-width: 140px; }
+
+    .log-groups { display: flex; flex-direction: column; gap: 12px; }
+    .date-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .date-header { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+    .date-title { font-weight: 700; font-size: 0.95rem; }
+    .race-row { display: grid; grid-template-columns: 54px minmax(160px, 230px) minmax(105px, 150px) 1fr auto; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--border); }
+    .race-row:last-child { border-bottom: none; }
+    .route-pill { font-weight: 600; font-size: 0.86rem; word-break: break-word; }
+    .route-pill .sep { color: var(--text-muted); margin: 0 4px; }
+    .thunder-badge { display: inline-flex; align-items: center; font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: var(--thunder-bg); color: var(--thunder); margin-right: 4px; margin-bottom: 2px; }
+    .thunder-badge.none { background: var(--surface-2); color: var(--text-muted); font-weight: 400; }
+    .memo-text { font-size: 0.88rem; word-break: break-word; }
+    .row-actions { display: flex; gap: 4px; }
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); font-size: 0.88rem; }
+
+    /* テクニック練習タブ */
+    .progress-dashboard { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; }
+    .total-prog-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+    .total-prog-num { font-size: 1.6rem; font-weight: 800; color: var(--top-rank); }
+    .diff-prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .diff-prog-item { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .diff-prog-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; }
+    .stars { color: var(--thunder); letter-spacing: 1px; }
+
+    .tech-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: start; }
+    .tech-list { display: flex; flex-direction: column; gap: 6px; max-height: 560px; overflow-y: auto; }
+    .tech-item { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; cursor: pointer; transition: all 0.12s; }
+    .tech-item:hover { border-color: var(--text-muted); }
+    .tech-item.active { border-color: var(--start); background: var(--start-bg); }
+    .tech-item.done { border-color: rgba(74, 222, 128, 0.45); }
+    .tech-checkbox { width: 18px; height: 18px; accent-color: var(--top-rank); cursor: pointer; flex-shrink: 0; }
+    .tech-info { flex: 1; min-width: 0; }
+    .tech-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.86rem; font-weight: 700; }
+    .tech-num { color: var(--start); font-weight: 800; }
+    .tech-course-tag { font-size: 0.68rem; background: var(--surface-2); color: var(--text-muted); padding: 1px 6px; border-radius: 4px; }
+
+    .video-box {
+      position: relative; width: 100%; padding-top: 56.25%; background: #000; border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
+    .file-protocol-notice {
+      background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; display: none; flex-direction: column; gap: 6px; font-size: 0.8rem;
+    }
+
+    .tips-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-top: 10px;
+      font-size: 0.88rem; white-space: pre-wrap; line-height: 1.65;
+    }
+    .tips-label { font-size: 0.78rem; font-weight: 700; color: var(--thunder); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+
+    .time-set-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 0.8rem;
+    }
+
+    .chapter-import-box {
+      margin-top: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: none; flex-direction: column; gap: 8px;
+    }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--start); padding: 9px 14px; border-radius: 8px; font-size: 0.84rem;
+      opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) { .main-grid, .tech-workspace, .progress-dashboard { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .world-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .rank-grid { grid-template-columns: repeat(6, 1fr); }
+      .form-row, .custom-course-row, .route-filter-row { grid-template-columns: 1fr; }
+      .race-row { grid-template-columns: 48px 1fr auto; grid-template-areas: "rank route actions" "thunder thunder thunder" "memo memo memo"; gap: 6px 8px; }
+      .rank-cell { grid-area: rank; } .route-pill { grid-area: route; } .row-actions { grid-area: actions; } .thunder-cell { grid-area: thunder; } .memo-text { grid-area: memo; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MKW 戦績メモ ＆ テクニック練習</h1>
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm" id="copyAllBtn">全件テキストコピー</button>
+        <button type="button" class="btn btn-sm" id="exportBtn">JSON保存(全データ)</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          JSON読込(統合)
+          <input type="file" id="importInput" accept=".json" hidden />
+        </label>
+        <button type="button" class="btn btn-sm" id="loadSampleBtn">サンプル追加</button>
+      </div>
+    </header>
+
+    <nav class="main-tabs">
+      <button type="button" class="main-tab-btn active" data-tab="logTab">📊 戦績・サンダーメモ</button>
+      <button type="button" class="main-tab-btn" data-tab="techTab">🎯 テクニック練習 (135選)</button>
+    </nav>
+
+    <!-- タブ1: 戦績・サンダーメモ -->
+    <div id="logTab" class="tab-pane active">
+      <div class="main-grid">
+        <section class="card">
+          <div class="section-title">
+            <span>1. コース選択（1回目: 始点 / 2回目: 終点）</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" id="searchBySelectedRouteBtn">選択中コースを検索 ↓</button>
+              <button type="button" class="btn btn-sm" id="swapRouteBtn">⇄ 入替</button>
+              <button type="button" class="btn btn-sm" id="clearRouteBtn">解除</button>
+            </div>
+          </div>
+          <div class="route-banner">
+            <div class="route-slot">
+              <span class="route-slot-label start">START（始点）</span>
+              <span class="route-slot-val" id="startDisplay">未選択</span>
+            </div>
+            <span class="route-arrow">→</span>
+            <div class="route-slot">
+              <span class="route-slot-label goal">GOAL（終点）</span>
+              <span class="route-slot-val" id="goalDisplay">未選択（周回可）</span>
+            </div>
+          </div>
+          <div class="cat-tabs" id="catTabs">
+            <button type="button" class="cat-tab active" data-cat="all">すべて (48)</button>
+            <button type="button" class="cat-tab" data-cat="world">ワールド (30)</button>
+            <button type="button" class="cat-tab" data-cat="remix">Ver1.9 アレンジ2 (8)</button>
+            <button type="button" class="cat-tab" data-cat="sfc">Ver1.8 SFC (10)</button>
+          </div>
+          <div class="map-toolbar">
+            <input type="search" id="courseSearchInput" placeholder="コース名・略称で絞り込み（例: ソルティー2, ばけしね, ぷくふぉ, SFC）" />
+          </div>
+          <div class="world-map" id="worldMap"></div>
+          <div class="custom-course-row">
+            <input type="text" id="customStartInput" placeholder="自由入力: 始点コース名" autocomplete="off" />
+            <input type="text" id="customGoalInput" placeholder="自由入力: 終点コース名（空欄なら周回）" autocomplete="off" />
+          </div>
+        </section>
+
+        <section class="card">
+          <form id="raceForm">
+            <input type="hidden" id="editId" value="" />
+            <div class="section-title">
+              <span>2. サンダー位置（MAX 8周 × 4ボックス）</span>
+              <button type="button" class="btn btn-sm" id="clearThunderBtn">なしにする</button>
+            </div>
+            <div class="thunder-controls">
+              <span style="font-size:0.76rem; color:var(--text-muted);">タイミング修飾:</span>
+              <div class="timing-group" id="timingGroup">
+                <button type="button" class="timing-btn active" data-mod="">ちょうど</button>
+                <button type="button" class="timing-btn" data-mod="前">〜前</button>
+                <button type="button" class="timing-btn" data-mod="後">〜後</button>
+              </div>
+            </div>
+            <div class="thunder-grid" id="thunderGrid"></div>
+            <div class="selected-thunder-bar" id="selectedThunderBar">
+              <span style="font-size:0.78rem; color:var(--text-muted);">選択中: サンダーなし</span>
+            </div>
+            <div class="rank-section">
+              <div class="rank-header">
+                <span>順位（1〜24位）: <span id="rankDisplay" style="color:var(--start);">未指定</span></span>
+                <button type="button" class="btn btn-sm" id="clearRankBtn">順位クリア</button>
+              </div>
+              <div class="rank-grid" id="rankGrid"></div>
+            </div>
+            <div class="form-row">
+              <input type="date" id="dateInput" required />
+              <input type="text" id="memoInput" placeholder="一言メモ（例: 走力不足 / ラスアイシングルとげで負け）" autocomplete="off" />
+            </div>
+            <div class="quick-chips" id="memoChips">
+              <button type="button" class="chip" data-memo="走力不足">走力不足</button>
+              <button type="button" class="chip" data-memo="ラスアイ">ラスアイ</button>
+              <button type="button" class="chip" data-memo="とげで負け">とげで負け</button>
+              <button type="button" class="chip" data-memo="バナナ見えなくて負け">バナナ</button>
+              <button type="button" class="chip" data-memo="判断ミス">判断ミス</button>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+              <button type="button" class="btn" id="cancelEditBtn" style="display:none;">キャンセル</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">記録を追加</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="preview-panel">
+        <div class="section-title">
+          <span id="previewTitle">3. ルート予習・過去メモ（コースを選ぶと自動表示）</span>
+          <select id="previewMatchMode" style="width:auto; padding:4px 8px; font-size:0.78rem;">
+            <option value="exact">このコース/ルートのみ（周回と別ルートを区別）</option>
+            <option value="related">始点・終点いずれかを含む</option>
+          </select>
+        </div>
+        <div id="previewStatsBox"></div>
+        <div class="preview-list" id="previewList">
+          <div style="color:var(--text-muted); font-size:0.84rem;">コースを選択すると、過去のサンダー出現割合・直近5レース平均順位・メモがここに表示されます。</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <span>4. 終点別 TA（タイムアタック）優先度まとめ（クリックで該当終点を検索）</span>
+          <select id="taSortSelect" style="width:auto; padding:4px 8px; font-size:0.78rem;">
+            <option value="recent5_desc">直近5戦平均が悪い順（TA推奨）</option>
+            <option value="avg_desc">全期間平均が悪い順</option>
+            <option value="skill_desc">「走力」メモが多い順</option>
+            <option value="count_desc">よく走る終点順（回数順）</option>
+          </select>
+        </div>
+        <div class="course-avg-grid" id="taGoalGrid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <span>5. コース／ルート別 直近5レース平均順位（クリックで検索）</span>
+          <span style="font-size:0.74rem; color:var(--text-muted);">周回と始点→終点ルートは別コースとして集計</span>
+        </div>
+        <div class="course-avg-grid" id="courseRecentAvgGrid"></div>
+      </section>
+
+      <section class="card" id="logSearchSection">
+        <div class="section-title">
+          <span>6. 走行ログ検索・一覧（始点/終点指定・サンダー出現割合）</span>
+          <span id="totalCountLabel" style="font-size:0.78rem; color:var(--text-muted);">0件</span>
+        </div>
+        <div class="route-filter-row">
+          <select id="filterStartSelect"><option value="">始点コース: すべて</option></select>
+          <select id="filterGoalSelect">
+            <option value="">終点コース: すべて</option>
+            <option value="__LOOP__">周回のみ（終点なし）</option>
+          </select>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm" id="applyMapFilterBtn">マップの始点・終点を反映</button>
+            <button type="button" class="btn btn-sm" id="clearAllFiltersBtn">条件クリア</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="searchInput" placeholder="キーワード検索（コース名・サンダー位置・メモ）..." />
+          <select id="rankFilter">
+            <option value="all">順位: すべて</option>
+            <option value="top6">上位 (1〜6位)</option>
+            <option value="mid">中位 (7〜15位)</option>
+            <option value="low">下位 (16〜24位)</option>
+          </select>
+          <select id="thunderFilter">
+            <option value="all">サンダー: すべて</option>
+            <option value="has-thunder">サンダー記録あり</option>
+            <option value="no-thunder">サンダーなし</option>
+          </select>
+        </div>
+        <div id="searchThunderStats"></div>
+        <div class="log-groups" id="logContainer"></div>
+      </section>
+    </div>
+
+    <!-- タブ2: テクニック練習 -->
+    <div id="techTab" class="tab-pane">
+      <section class="card">
+        <div class="section-title">
+          <span>習得進捗ダッシュボード（note: くさあん「絶対に練習すべきテクニック135選」全文収録）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="toggleChapterImportBtn">⏱ YouTubeチャプター一括設定</button>
+            <a href="https://note.com/kusaannanora/n/nc8aa34e1dc23" target="_blank" rel="noopener noreferrer" class="btn btn-sm">元note記事 ↗</a>
+          </div>
+        </div>
+        <div class="progress-dashboard">
+          <div class="total-prog-card">
+            <div style="font-size:0.76rem; color:var(--text-muted);">全体習得率</div>
+            <div class="total-prog-num" id="techTotalPct">0%</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);" id="techTotalCount">0 / 135</div>
+          </div>
+          <div class="diff-prog-grid" id="diffProgGrid"></div>
+        </div>
+
+        <div class="chapter-import-box" id="chapterImportBox">
+          <div style="font-size:0.8rem; color:var(--text);">
+            <strong>YouTube概要欄のチャプターを丸ごと貼り付けて一括秒数設定:</strong>
+            （例: <code>0:59 【1】...</code> や <code>12:34 (25) ...</code> などの行を自動読み取りして全135個の開始秒数に保存します）
+          </div>
+          <textarea id="chapterPasteArea" rows="5" placeholder="YouTube動画の概要欄にあるタイムスタンプ一覧をそのまま貼り付けてください..."></textarea>
+          <div style="display:flex; justify-content:flex-end; gap:6px;">
+            <button type="button" class="btn btn-sm" id="closeChapterImportBtn">閉じる</button>
+            <button type="button" class="btn btn-sm btn-primary" id="runChapterImportBtn">チャプター秒数を一括反映</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <span>1. コースを選択（サムネクリックでテクニック一覧を表示）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="techShowAllBtn">全コース (135)</button>
+            <button type="button" class="btn btn-sm" id="techShowCommonBtn">全コース共通</button>
+            <button type="button" class="btn btn-sm" id="techShowRouteBtn">道中ルート (121〜135)</button>
+          </div>
+        </div>
+        <div class="world-map" id="techCourseMap" style="max-height: 290px;"></div>
+      </section>
+
+      <div class="tech-workspace">
+        <section class="card">
+          <div class="section-title">
+            <span id="techListTitle">2. テクニック一覧</span>
+            <span id="techCourseProgLabel" style="font-size:0.78rem; color:var(--top-rank);"></span>
+          </div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <select id="techDiffFilter" style="min-width:120px;">
+              <option value="all">難易度: すべて</option>
+              <option value="1">★1 (基礎)</option>
+              <option value="2">★2 (初級)</option>
+              <option value="3">★3 (中級)</option>
+              <option value="4">★4 (上級)</option>
+              <option value="5">★5 (超難関)</option>
+            </select>
+            <select id="techStatusFilter" style="min-width:120px;">
+              <option value="all">状態: すべて</option>
+              <option value="todo">未習得のみ</option>
+              <option value="done">習得済みのみ</option>
+            </select>
+          </div>
+          <div class="tech-list" id="techList"></div>
+        </section>
+
+        <section class="card" id="techPlayerCard">
+          <div class="section-title">
+            <span id="techDetailTitle">3. 動画 ＆ コツ解説</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm btn-primary" id="openPopupVideoBtn">▶ 専用小窓で再生</button>
+              <a id="techYoutubeDirectLink" href="https://www.youtube.com/watch?v=oLPU-P7sB4Q" target="_blank" rel="noopener noreferrer" class="btn btn-sm">YouTubeタブ ↗</a>
+            </div>
+          </div>
+
+          <div class="file-protocol-notice" id="fileProtocolNotice">
+            <div><strong>ローカルHTML（file://）で開かれています:</strong> YouTubeの仕様上、ローカルファイルでは埋め込み動画が「動画プレーヤーの設定エラー」になります。下の解説どおり <strong>Netlify Drop 等でWeb公開（https://）</strong> するとこの画面内でエラーなく直接再生できます！（ローカルのまま試す場合は「▶ 専用小窓で再生」をお使いください）</div>
+          </div>
+
+          <div class="video-box" id="videoContainer">
+            <iframe
+              id="ytIframe"
+              src="https://www.youtube.com/embed/oLPU-P7sB4Q?rel=0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="time-set-row">
+            <span>開始時間 (分:秒 または 秒):</span>
+            <input type="text" id="techTimeInput" placeholder="例: 2:05 または 125" style="width:130px; padding:4px 8px;" />
+            <button type="button" class="btn btn-sm btn-primary" id="saveTechTimeBtn">この位置で再生＆保存</button>
+            <label style="display:flex; align-items:center; gap:5px; margin-left:auto; cursor:pointer; font-weight:700;">
+              <input type="checkbox" id="detailDoneCheckbox" class="tech-checkbox" />
+              習得済みにする
+            </label>
+          </div>
+
+          <div class="tips-box">
+            <div class="tips-label">
+              <span>テクニック解説（note原文）</span>
+            </div>
+            <div id="techDescText" style="margin-bottom:12px;">左の一覧からテクニックを選択してください。</div>
+            <div class="tips-label">
+              <span>コツなど :</span>
+            </div>
+            <div id="techTipsText">-</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'mkw_route_thunder_logs_v2';
+      const LEGACY_KEY_V1 = 'mkw_race_logs_v1';
+      const TECH_PROGRESS_KEY = 'mkw_tech_progress_v1';
+      const TECH_TIMES_KEY = 'mkw_tech_times_v1';
+      const LOOP_FILTER_VALUE = '__LOOP__';
+      const END_WITH_PREFIX = '__END_WITH__:';
+      const MAIN_VIDEO_ID = 'oLPU-P7sB4Q';
+
+      const COURSES = [
+        { name: 'ロゼッタてんもんだい', cat: 'world', alias: 'ロゼ天 ロゼッタ', icon: '🔭', bg: 'linear-gradient(135deg, #1e1b4b, #312e81)' },
+        { name: 'DKスノーマウンテン', cat: 'world', alias: 'スノー DK山', icon: '🏔️', bg: 'linear-gradient(135deg, #0c4a6e, #38bdf8)' },
+        { name: 'アイスビルディング', cat: 'world', alias: 'アイス アイビル', icon: '🧊', bg: 'linear-gradient(135deg, #164e63, #67e8f9)' },
+        { name: 'クッパキャッスル', cat: 'world', alias: 'クッパ城 BC', icon: '🏰', bg: 'linear-gradient(135deg, #450a0a, #b91c1c)' },
+        { name: 'ホネホネツイスター', cat: 'world', alias: 'ホネホネ', icon: '💀', bg: 'linear-gradient(135deg, #27272a, #7c2d12)' },
+        { name: 'キノピオファクトリー', cat: 'world', alias: 'キノファク ファクトリー', icon: '⚙️', bg: 'linear-gradient(135deg, #334155, #475569)' },
+        { name: 'チョコマウンテン', cat: 'world', alias: 'チョコマ', icon: '🍫', bg: 'linear-gradient(135deg, #451a03, #92400e)' },
+        { name: 'どんぐりツリーハウス', cat: 'world', alias: 'どんぐり どんツリ おばどん', icon: '🌰', bg: 'linear-gradient(135deg, #14532d, #65a30d)' },
+        { name: 'マリオサーキット', cat: 'world', alias: 'マリサ', icon: '🏁', bg: 'linear-gradient(135deg, #7f1d1d, #dc2626)' },
+        { name: 'ワリオシップ', cat: 'world', alias: 'ワリシ', icon: '🏴‍☠️', bg: 'linear-gradient(135deg, #3b0764, #ca8a04)' },
+        { name: 'おばけシネマ', cat: 'world', alias: 'ばけしね おばどん', icon: '👻', bg: 'linear-gradient(135deg, #2e1065, #6d28d9)' },
+        { name: 'ショーニューロード', cat: 'world', alias: 'ショーニュー', icon: '💎', bg: 'linear-gradient(135deg, #0f172a, #0284c7)' },
+        { name: 'トロフィーシティ', cat: 'world', alias: 'トロフィー', icon: '🏆', bg: 'linear-gradient(135deg, #1e3a8a, #f59e0b)' },
+        { name: 'ピーチスタジアム', cat: 'world', alias: 'ピチスタ', icon: '🏟️', bg: 'linear-gradient(135deg, #831843, #ec4899)' },
+        { name: 'キラーシップ', cat: 'world', alias: 'キラシ', icon: '🚀', bg: 'linear-gradient(135deg, #18181b, #52525b)' },
+        { name: 'モーモーカントリー', cat: 'world', alias: 'モーモー', icon: '🐄', bg: 'linear-gradient(135deg, #166534, #22c55e)' },
+        { name: 'マリオブラザーズサーキット', cat: 'world', alias: 'マリブラ', icon: '🏎️', bg: 'linear-gradient(135deg, #991b1b, #2563eb)' },
+        { name: 'シュポポコースター', cat: 'world', alias: 'シュポポ', icon: '🚂', bg: 'linear-gradient(135deg, #7c2d12, #ea580c)' },
+        { name: 'ワリオスタジアム', cat: 'world', alias: 'ワリスタ', icon: '⚡', bg: 'linear-gradient(135deg, #422006, #eab308)' },
+        { name: 'ヘイホーカーニバル', cat: 'world', alias: 'ヘイホー ヘイカニ', icon: '🎭', bg: 'linear-gradient(135deg, #701a75, #e11d48)' },
+        { name: 'サンサンさばく', cat: 'world', alias: 'サンサン 砂漠', icon: '☀️', bg: 'linear-gradient(135deg, #78350f, #f59e0b)' },
+        { name: 'DKうちゅうセンター', cat: 'world', alias: 'DK宇宙 うちゅう', icon: '🛸', bg: 'linear-gradient(135deg, #090d16, #4338ca)' },
+        { name: 'リバーサイドサファリ', cat: 'world', alias: 'サファリ リバサ リバー', icon: '🦒', bg: 'linear-gradient(135deg, #3f6212, #ca8a04)' },
+        { name: 'プクプクフォールズ', cat: 'world', alias: 'ぷくふぉ プクプク', icon: '🐡', bg: 'linear-gradient(135deg, #0369a1, #2dd4bf)' },
+        { name: 'レインボーロード', cat: 'world', alias: '虹 レインボー', icon: '🌈', bg: 'linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4)' },
+        { name: 'ハテナしんでん', cat: 'world', alias: 'ハテナ', icon: '🏛️', bg: 'linear-gradient(135deg, #854d0e, #facc15)' },
+        { name: 'ディノディノジャングル', cat: 'world', alias: 'ディノ', icon: '🦕', bg: 'linear-gradient(135deg, #064e3b, #10b981)' },
+        { name: 'ソルティータウン', cat: 'world', alias: 'ソルティー', icon: '⛵', bg: 'linear-gradient(135deg, #1d4ed8, #38bdf8)' },
+        { name: 'ノコノコビーチ', cat: 'world', alias: 'ノコビ', icon: '🐢', bg: 'linear-gradient(135deg, #0284c7, #fbbf24)' },
+        { name: 'ピーチビーチ', cat: 'world', alias: 'ピチビ', icon: '🏖️', bg: 'linear-gradient(135deg, #be185d, #38bdf8)' },
+        { name: 'キラーシップ2', cat: 'remix', alias: 'キラシ2', icon: '🚀', bg: 'linear-gradient(135deg, #09090b, #dc2626)' },
+        { name: 'サンサンさばく2', cat: 'remix', alias: 'サンサン2 砂漠2', icon: '🏜️', bg: 'linear-gradient(135deg, #9a3412, #fb923c)' },
+        { name: 'ソルティータウン2', cat: 'remix', alias: 'ソルティー2', icon: '⚓', bg: 'linear-gradient(135deg, #1e3a8a, #06b6d4)' },
+        { name: 'DKスノーマウンテン2', cat: 'remix', alias: 'スノー2 DK山2', icon: '❄️', bg: 'linear-gradient(135deg, #1e293b, #60a5fa)' },
+        { name: 'ノコノコビーチ2', cat: 'remix', alias: 'ノコビ2', icon: '🏝️', bg: 'linear-gradient(135deg, #0e7490, #facc15)' },
+        { name: 'ヘイホーカーニバル2', cat: 'remix', alias: 'ヘイホー2', icon: '🎪', bg: 'linear-gradient(135deg, #881337, #a855f7)' },
+        { name: 'マリオブラザーズサーキット2', cat: 'remix', alias: 'マリブラ2', icon: '🏁', bg: 'linear-gradient(135deg, #b91c1c, #1d4ed8)' },
+        { name: 'ワリオスタジアム2', cat: 'remix', alias: 'ワリスタ2', icon: '🌩️', bg: 'linear-gradient(135deg, #581c87, #eab308)' },
+        { name: 'SFC マリオサーキット1', cat: 'sfc', alias: 'SFCマリサ1', icon: '🎮', bg: 'linear-gradient(135deg, #15803d, #dc2626)' },
+        { name: 'SFC マリオサーキット2', cat: 'sfc', alias: 'SFCマリサ2', icon: '🎮', bg: 'linear-gradient(135deg, #166534, #ef4444)' },
+        { name: 'SFC マリオサーキット3', cat: 'sfc', alias: 'SFCマリサ3', icon: '🎮', bg: 'linear-gradient(135deg, #14532d, #b91c1c)' },
+        { name: 'SFC おばけぬま1', cat: 'sfc', alias: 'おばけぬま1 沼1', icon: '🕯️', bg: 'linear-gradient(135deg, #1e1b4b, #4c1d95)' },
+        { name: 'SFC おばけぬま2', cat: 'sfc', alias: 'おばけぬま2 沼2', icon: '🕯️', bg: 'linear-gradient(135deg, #312e81, #5b21b6)' },
+        { name: 'SFC おばけぬま3', cat: 'sfc', alias: 'おばけぬま3 沼3', icon: '🕯️', bg: 'linear-gradient(135deg, #1e1b4b, #7c3aed)' },
+        { name: 'SFC チョコレーとう1', cat: 'sfc', alias: 'チョコ島1', icon: '🍩', bg: 'linear-gradient(135deg, #451a03, #b45309)' },
+        { name: 'SFC チョコレーとう2', cat: 'sfc', alias: 'チョコ島2', icon: '🍩', bg: 'linear-gradient(135deg, #78350f, #d97706)' },
+        { name: 'SFC バニラレイク1', cat: 'sfc', alias: 'バニラ1', icon: '☃️', bg: 'linear-gradient(135deg, #0369a1, #bae6fd)' },
+        { name: 'SFC ノコノコビーチ1', cat: 'sfc', alias: 'SFCノコビ1', icon: '🌴', bg: 'linear-gradient(135deg, #0284c7, #fde047)' }
+      ];
+
+      // note原文そのまま収録（[id, course, diff, title, desc, tips, vid?]）
+      const TECH_RAW = [
+        [1,"全コース共通",2,"加速中＆平坦/上り坂CJ","CJは溜めている間の減速状態のせいで基本的に遅くなります。例外として「溜めている最中と解放時に加速状態」かつ「CJ解放時に地形が平坦あるいは上り坂」の場合に速くなります。\n周回コースでは動画内で紹介している5コースがおすすめです。道中コースでは地形を見て判断してみてください。","スタートダッシュの加速時間中にCJを発動させる必要があります。一番加速時間の長いスタダを決めないと加速時間が足らずタイム短縮になりません。\n上手い人はCJの溜まるタイミングを感覚で掴んでいます。目でCJが溜まったことを確認してません。"],
+        [2,"マリオブラザーズサーキット",3,"左看板CJタイヤ越え","スタートライン周辺にある左の看板目掛けてCJをすることで直後のタイヤを飛び越えます。\n基本的にはキノコで通るルートではあり、目の前にキノコ持ちの敵がいる場合はその人がタイヤを崩してくれる場合も多いので、そんなに優先度は高くないのかもしれません。","「Luigi TIRES」看板の「E」を目印にしています。CJの解放タイミングは看板にぶつかる寸前。\nスタダ直後と2周目以降の場合で両方練習しましょう。後者はやや難しいです。\nCJ後に看板にぶつかると着地時の加速がなくなるので、空中でJAを入れなおすのを忘れないようにしましょう。"],
+        [3,"マリオブラザーズサーキット",2,"カーブレールイン飛び","曲がっているレールのインを飛ぶ走法。1枚目のコインを取り逃す以外にデメリットがないのでぜひ習得しましょう。","1つ目のレールでインに飛ぶタイミングはMT加速中+レール上り坂の後半部分。\n2つ目のレールでインに飛ぶタイミングはコインを取る寸前。"],
+        [4,"マリオブラザーズサーキット",2,"コイン回収レール乗り","こちらはレールのコインを取り逃さないルートです。コインが欲しい場面ではこちらを採用しましょう。","右の崖から水に飛ぶイメージでJAを出しつつ、車体の向きはレールと平行に近づけることでJAを出しながらレールに乗ることができます。\nJAを出すためのミニジャンプのタイミングは地面の黒い帯の真ん中あたり。\nJAが出ない場合 → ミニジャンプのタイミングが速すぎるか遅すぎます。\nレールに乗れない場合 → レールに対して垂直に入りすぎています。左入力を入れて車体をレールと平行に近づけてください。"],
+        [5,"マリオブラザーズサーキット",4,"岩当て一瞬ウォールラン","岩に向かって左JAを出して車体を当てることで、一瞬ウォールランの判定をもらえて飛距離が伸びます。飛距離が伸びると下にあるレールの上り坂の部分を飛び越えて、平坦な部分に着地することができます。\nこのゲームは高い位置から上り坂に着地すると大きく減速してしまいます。","左JAのタイミングはかなりシビアです。自分は目印無しの距離感のみで飛んでいますが、ちょくちょくミスります。\n岩に車体を当てたあとは空中でJAを入れなおさないと着地加速が出ません。"],
+        [6,"マリオブラザーズサーキット",3,"キノコCJ木箱ダート越え","キノコCJで上ルートの木箱に突っ込んでダートの更にインを通過します。","左の岩にウォールランする気持ちで左CJをするとうまくいきやすいです。"],
+        [7,"トロフィーシティ",2,"レール右JAイン突き","レール右JAでインを突くことでタイムを短縮することができます。コインも4枚取れるのでぜひ習得しましょう。","2枚目のコインを空中で取る意識でミニジャンプからCJ溜め。\n緑色のレールに触れたあとの空中左JAはミニジャンプボタンを連打しています。"],
+        [8,"トロフィーシティ",2,"微段差JA","今作マリオカートワールドではちょっとした段差でJAが出せることがあります。\nぱっと見で段差に見えないような部分でもJAが出るので、場所を覚えておきましょう。","1つ目のJAは段差の先端を過ぎたあたりでミニジャンプ入力。難しめ。\n2つ目は段差がしっかりしているので簡単に出ると思います。"],
+        [9,"トロフィーシティ",2,"階段最速走法","階段の最速走法です。最終着地地点が手前に来るので、直後のSCやカーブに対応しやすくなります。","2回目のレール左JAをレール坂の先端で出してしまうと、1回目のJAの加速が終わった状態で飛ぶことになり飛距離が伸びなくなります。\n1回目のレールJAの加速中に2回目JAを出すことを意識しましょう。"],
+        [10,"トロフィーシティ",4,"中央3本レール連続JA","コース中央のレールで連続JAをすることでタイムを短縮することができます。\n3本のレールでそれぞれ3回ずつJAを出します。1本目と2本目はCJで入ります。","それぞれのレールの先端でミニジャンプ入力をするとJAが出ずに飛ぶことがあり、空中でJAを入れなおすことで最速処理となります。\n動画では3連続で成功していますが、かなり難易度が高いため出たらラッキーくらいに思ったほうが良いです。空中でJAを入れなおす都合上、3回目のJAはミニジャンプボタンを連打しています。\n1本目、2本目のレールでは直前にCJをして平坦なレールに着地しているので3回JAを出す余裕がありますが、3本目は坂道レールに乗ってから平坦レールに着地するので余裕がありません。3本目のレールに乗る前にやや中央に寄って、斜めに進入することで高度を抑えることができ、3回JAを出す余裕を生み出しています。"],
+        [11,"トロフィーシティ",4,"3本目レール→中央ポール","3本目のレールの2回目のJAで左に飛び中央ポールを触ります。上り坂CJ、ポール、ガードレール先端JAと繋ぐことで速い走法となります。\nアイテムが取れないのでVSでの優先度は低めです。","3本目のレールに乗る前に中央に寄って、右レールに斜めに進入することで高度を抑え、\n2回目のJAはスティック左入力 + コントローラーを振ることでギリギリポールに触れます。\n最後のガードレールでは先端JAをすることで着地加速の長いJAが出ます。"],
+        [12,"トロフィーシティ",2,"ダシュボ間CJ","2枚目のダシュボ手前からCJを溜め始め、3枚目のダシュボ手前で解放することで最速走法となります。","左レールのJAは全てコントローラーを振って最速で出しています。\nレールに入る前からコントローラーを振ってます。"],
+        [13,"トロフィーシティ",1,"円型出口左坂道JA","円型の出口の左にある坂道に車体をひっかけてJAを出します。\n飛距離が伸びることで、次のJAのタイミングに加速が残っている状態で飛ぶことができて速くなります。","坂道に少し乗るだけでOK。簡単。"],
+        [14,"トロフィーシティ",3,"グライダー→左看板レール","グライダーから左の看板レールに飛んで加速を得る走法です。\nアイテムもコインも取れないので習得の優先度は低いですが、グライダー前のインをJAで飛ぶのはぜひ覚えてください。","3回目のレールJAは先端で行うのが最速ですが、自分は手前で出しています。\nスピード値の低い軽量級のカスタムでは木に届かないパターンが多いので、木の前のジャンプ台はなるべく手前に着地して加速した状態で飛びたいです。"],
+        [15,"トロフィーシティ",5,"木箱裏の木CJダート越え","木箱に隠れた木にCJで触ってダートを飛び越えます。非常に難しいです。","木箱の右手前にある小さい木を目印にCJを解放しています。\n練習の際、木箱にぶつかって壊してしまった場合は全部壊すとリスポーンします。木箱のある状態で練習を積んだほうがいいです。"],
+        [16,"トロフィーシティ",3,"ラストレールNISC","トロフィーシティ最後のNISCです。レールNISCだけでなく最後の処理までぜひ覚えてください。","レールから左JAするとき、電灯にぶつかって高く跳ねてしまう失敗が多いです。\n電灯の先端と柱の部分の間にあるアーチに向かって飛ぶと接触しづらくなります。"],
+        [17,"シュポポコースター",2,"黄色レール→線路右レール","アイテムも取れて速い安定ルートです。高頻度で使うことになります。","黄色のレールから線路右レールに移るとき、黄色のレールの繋ぎ目中央から飛ぶことを意識しています。\n動画通りの飛び方ができるとアイテムも取れます。"],
+        [18,"シュポポコースター",4,"岩蹴り高速レールルート","レール基本走法よりも速い走法になります。かなり難しいので僕もここぞというときにしか使いません。","岩からJAを出したあと、空中で右JAを2回出せると大抵成功します。\n高度を稼ぐようなウォールランの入りと岩を蹴るタイミングが大事です。"],
+        [19,"シュポポコースター",3,"2連続ウォールランSC","ウォールランを2回使ってダートを飛び越えます。\n上級者になると別の走法を使うようになるので、この走法は使わなくなります。","1回目のウォールランですぐに壁を蹴ってしまうと次の壁に届きません。\nウォールランが始まってから車体にスピードが乗るのを待って壁キックをしましょう。"],
+        [20,"シュポポコースター",4,"SMT+CJ崖越え","SMTの加速時間中にCJを出すことで飛距離を伸ばし、崖を飛び越えます。","日向と日陰の境目を飛び越えるようにSMT開放+ミニジャンプを行ない、CJが溜まったら即左解放します。\n右のレールに乗ってしまう場合 → CJ溜め中にコインを取る意識でライン調整しましょう\n日陰に入る前にSMTが溜まらない場合 → 早溜めができていません この技に挑むのは少し早いかもしれません"],
+        [21,"シュポポコースター",5,"緑看板無加速NISC","緑色の看板で加速を出さないタイプのNISCです。コインが3枚以下だと著しく成功率が下がります。\n僕でも成功率8割程度のテクニックで、今回紹介するテクニックの中で最も難しいかもしれません。","以下の流れで入力を意識しています\n① 黒いレールにある3つ目の黄色い印に後輪が触れる寸前or触れた瞬間に左JA\n② 空中で一瞬ディレイをかけてコントローラーを振り上JA\n③ 茶色の壁を登り上の辺の先端でJA\n④ ③のJAを出す瞬間にスティックを右入力\n⑤ 緑色の看板に触れてからスティックを左入力して緑のレールに乗りに行く"],
+        [22,"DKうちゅうセンター",3,"MT+JA崖越え","MT+JAで崖を飛び越えます。このコースで前を張るなら必要。","左にある青いブロックにギリギリ触るくらいの気持ちで崖から飛びます。\n空中で左JAを追加で出してラインを整えるのが大事です。"],
+        [23,"DKうちゅうセンター",2,"ジャンプ台途中降り→JA+CJ","ジャンプ台を途中から降りる形で崖を飛びます。\n崖を飛んだあとのJA+CJまでぜひ習得してください。コイン枚数が多いとコインの置いてあるジャンプ台に引っかかるので、道中コースの終点DKうちゅうセンターではCJしないほうが良いです。","空中に出たら左右JAで着地位置を調整します。"],
+        [24,"DKうちゅうセンター",3,"スプリング加速重ね","スプリングに乗るタイミングでなんらかの加速を重ねることで空中を速いスピードで過ごせます。\n1枚目のスプリングはSMT後のMTで加速して乗り、\n2枚目のスプリングは手前のJAの加速で乗れて、\n3枚目のスプリングはMTを溜めて即開放で乗り、\n4枚目のスプリングは手前のJA加速で乗ります。\n4枚目はJAを出さず、空中に出てから空中JAを出すと直後のコイン3枚が取りやすくなります。","3枚目のスプリングMT乗りが若干難しいです。\n動画の通り、2枚目に乗ったあと空中で若干右に車体を向かせてから左ドリフトを出すと直線的に走れます。"],
+        [25,"DKうちゅうセンター",2,"5周目左右分岐最速","5周目にある左右分岐の最速走法です。","最初のウォールランでは壁を蹴らずに登り切ります。\nこの場合、着地時に加速が出なくなってしまうので、空中でJAを入れなおすようにしましょう。"],
+        [26,"DKうちゅうセンター",3,"最終ラップ上り坂JA+CJ","最終ラップの上り坂でJAの加速にCJを重ねます。\n巨大樽に当たっては元も子もないので、余裕がありそうなら狙いましょう。","JAで着地する寸前に空中JAを出すと、着地時の加速の発生を遅らせることができます。\n加速の発生が遅れると、CJの解放時に余裕を持って加速を残すことができます。"],
+        [27,"サンサンさばく",2,"コブ3連JA","2個のわかりやすいコブでJAを出したあと、見づらいコブで3回目のJAを出します。","このゲームは高い位置から上り坂に着地すると大きく減速してしまいます。\nコブの配置を覚えて上り坂着地をなるべく避けるようにしましょう。"],
+        [28,"サンサンさばく",3,"SMT+CJウォールラン","SMTの加速時間中にCJで飛ぶことで飛距離を出し、ウォールランでダートを飛び越えます。","地面にあるロープの影を飛び越えるようにSMT+ミニジャンプをし、\nCJ中はスティック左入力、CJが溜まったら即開放を意識すると成功しやすいです。"],
+        [29,"サンサンさばく",5,"手前ポールNISC→SMT+CJ","SMT+CJ NISCの手前にポールNISCをねじ込みます。\nSMTを溜めるのが非常に難しくなります。","ポールへ触るときのラインをアウトイン意識で入ると、ポール直後の地面で右から左へのラインを作りやすく、SMTを溜めやすくなります。\nSMTを溜めるためには着地前にミニジャンプ入力をしていないと相当厳しいです。"],
+        [30,"ヘイホーカーニバル",2,"ヘイカニのレール基本走法","ヘイカニのレール基本走法です。\n下ルートを走るよりも速いうえにコインも多く取れるので、ぜひ習得してください。","ロープに乗るのが難しい走法です。\n最初の赤レールにある1枚目のコインを取れるかどうかわからないくらいのタイミングでニュートラルJAを出すと、右のロープに綺麗に乗れます。"],
+        [31,"ヘイホーカーニバル",5,"高難度レール→ロープ→右CJ","非常に難しいレール走法です。タイム的に大きく得できるので突き詰める場合は習得しましょう。","以下の流れで入力を意識しています\n①右ロープの終わり際で右JA　コインが5枚以下の時はギリギリコインが取れる位置から右JA、コインが6枚以上の時はコインがギリギリコインが取れない位置から右JA\n②空中で右JA、赤レールに乗る寸前にスティック左入力+コントローラーを振って左JA\n③ロープに着地するために空中左JAが必要か瞬時に判断してロープへ着地\n④木の板地面で右ドリフト、MTが溜まる寸前にニュートラルミニジャンでCJ開始　右CJで右上に飛び乗る"],
+        [32,"ヘイホーカーニバル",2,"上り坂+ダシュボCJ","上り坂+ダシュボでCJをすることで普通に飛ぶよりもタイムを短縮できます。","地面にあるロープの影を飛び越えるようにミニジャンプを出してCJを溜め始めると、ちょうどダシュボでCJが溜まります。"],
+        [33,"ヘイホーカーニバル",4,"壁当てSMT+CJウォールラン","壁当てドリフトをした後、SMT開放+CJでウォールランを行うことで常に速いスピードを維持することができます。\nこの走法をする場合は直後のジャンプ台でCJをする必要はありません。","SMT開放を気持ち遅らせています。\n2本目の電灯の右を掠めるラインにSMTを解放して入り、紫色の置き物にぶつかった瞬間にCJをすることで壁の低い位置からウォールランを開始できます。\nここはなぜか高い位置からウォールランを開始すると途中で壁から弾かれてしまいます。"],
+        [34,"ヘイホーカーニバル",1,"SMTダート突っ切り","SMTでダートを突っ切るだけです。左の壺に突っ込むくらいのラインがベストです。","SMTを早めに開放するとダートを速いスピードで通過できます。"],
+        [35,"ワリオスタジアム",3,"ワリスタのレール基本走法","ワリスタのレール基本走法です。アイテムの取れないルートですが、通常ルートよりもかなり速いです。","よくあるミス : 2回目のウォールラン直後、右JAで次のレールを飛び越してしまう\n壁を登り切ってレールに着地した直後に右JAを出すと飛び越してしまうので、壁に垂直寄りに入って早めに登り切ってから間を置いて右JAすることで安全にレールに着地できます\n\nよくあるミス : 2本目のレールから3本目のレールに飛び移るとき、飛距離が出ない\n上り坂レールの先端で左JAを出してしまうと飛距離が出ません。先端より気持ち手前で左JAを出すようにしましょう。"],
+        [36,"ワリオスタジアム",2,"コイン回収お得レールルート","コインが取れる上に全然遅くないお得ルート。","1枚目のコインに向かって右JA、5枚目のコインを取る寸前に右JAで綺麗にインを飛ぶことができます。\nレール最後のJAは先端で出すと右に飛べないので、先端の気持ち手前で右JAを出します。"],
+        [37,"ワリオスタジアム",4,"ノーアイテム壁登りレール","ノーアイテムでダートのインにあるレールを通れるルート。\n設置されているコインの加速を利用して壁登りを伸ばしているので、練習するときはTAではなくVSモード推奨。","CJの解放位置はジャンプ台の先端ではなく、気持ち手前。\nジャンプ台の形状をよく見ると先端の角度が若干弱くなっている。\n「DANGER」看板の上に余裕をもって貼り付けると大抵成功する。\nレールから下に着地した後はミニジャンプを入れなおさないとCJを溜めることができない。"],
+        [38,"ワリオスタジアム",1,"金網左右CJ","1枚目のダシュボからCJを溜め始めて金網に入った瞬間に左右CJを解放するだけ。\nジャンプ台を速く通過することができます。","特になし。"],
+        [39,"キラーシップ",3,"キラシのレール基本走法","キラシのレール基本走法です。\n1本目のレールの先端でミニジャンプをするとJAの出ない飛びが発生することがあり、空中でJAを入れなおすことで最速処理となります。","基本走法のくせに結構難しいと思っています。\n左カーブ中に左レールから右レールに飛び移るとき、なるべく遅めに飛ぶとタイム短縮になりますが、飛び移りに失敗しやすくなるので安定を取っていいと思います。\n鎖レール手前のJAが不発しやすいのは黒レールの先端よりもちゃんと手前でJAを出すイメージ。\n8角赤レールのイン飛びは飛ぶ瞬間に加速が乗っていないと失敗しやすいです。"],
+        [40,"キラーシップ",1,"大砲前グレー段差MT+JA","大砲前のグレーの段差でMT+ミニジャンプをするとなぜか速くなります。","特になし。"],
+        [41,"キラーシップ",3,"螺旋カーブ壁当てイン攻め","カーブの初めに1回か2回壁当てをすることで速度を落とさずに曲がれます。\nカーブ中は少しだけブレーキを踏んでイン攻めを優先すると速いです。\n螺旋カーブの終わり際はアウトの壁の薄い色の柱を見てUMTを解放しています。","インの壁はなめらかなカーブになっていなくて、定期的に現れる柱の部分は当たり判定が飛び出ています。\n飛び出ている壁の判定にぶつかると大きく減速してしまうので、柱の間の壁に1回か2回壁当てするようにしましょう。"],
+        [42,"DKスノーマウンテン",3,"キノコCJレール乗り","ダートをキノコで突っ切りつつCJを溜めて、レールに飛び乗ります。","ポールに近い位置のレールに着地しようとすると事故ることがあるので、\nポールから余裕をもって手前のレールに着地するようにしましょう。\nキノコを使っているときのCJ溜め状態は左右移動がしづらくなるので、キノコを使う前にライン調整を終えておくとうまくいきやすいです。"],
+        [43,"DKスノーマウンテン",2,"レール先端JA高速処理","コインは取れなくなりますが速い走法です。\nレールは先端でJAを出すと着地の加速が長くなります。","最初のJAはミニジャンプで出しています。"],
+        [44,"DKスノーマウンテン",2,"崖中央ポールJA","崖の中央にあるポールにJAで飛びます。上級者は別ルートがあるのでこの走法は基本的に使わなくなります。","JAが出ていない場合はポールに触っても飛距離が伸びません。\n崖でJAが不発してしまった場合は空中でJAを出しなおしましょう。"],
+        [45,"DKスノーマウンテン",3,"CJ壁登りダート突入","CJで壁を登ってダートに突っ込みます。","レールに乗ってしまう場合 → CJで壁に入るときの角度が浅いです。壁と垂直に近い角度で入るとレールを飛び越しやすくなります。\n壁に登れない場合 → CJで壁に入るときの角度が垂直すぎます。ギリギリウォールランになる角度を見極めましょう。"],
+        [46,"DKスノーマウンテン",4,"木2本経由ダート越え","木を2つ経由してインのダートを飛び越える走法です。","レールの先端から二つ目の黒い印あたりで左JA\n左壁に張り付いたら壁が右に盛り上がっている部分でJA\n木に触れてから左JAを2回繰り返すと綺麗にダートを超えやすいです。"],
+        [47,"DKスノーマウンテン",2,"ラストジャンプ台1枚目降り＆SC","ラストにあるジャンプ台はダシュボが3枚設置されていますが、1枚目に乗って横に降りたほうが低空でタイムを短縮できます。\nキノコSCはダートに少し噛んでからキノコを使わないとダートの途中で加速効果が切れてドリフトが途切れてしまいます。","壁にキノコでぶつかってイン攻めが最速です。\nアウトインせずにイン壁インで行きましょう。"],
+        [48,"ロゼッタてんもんだい",1,"上り坂CJ","上り坂のCJが速いことを利用したテクニックです。\n簡単ですがかなりのタイム短縮になります。","特になし。"],
+        [49,"ロゼッタてんもんだい",2,"UMT2連→グライダー","UMTを2連続で溜めてグライダーに乗ります。\n水に触れている時間は減速するので、車体が着水しそうになったらスティック下で飛距離を伸ばします。","グライダーに入る際に右ドリフトUMTが右を向きすぎていると、空中で大回りして遅くなります。\nグライダーボードの左側にはダブルアイテムもあるので、そこに向けてアウト入力をする意識で入ると直線的に入りやすいです。"],
+        [50,"ロゼッタてんもんだい",2,"キノコCJダート→レール","キノコCJでダートを突っ切りつつ先にあるレールに着地します。\nレールでは先端JAを出すと着地時の加速が伸びます。\nレールから降りたあとは水を避けて右端の地面を走り続けます。","レールの上を通過するだけで拾ってくれるので適当に飛んでも意外とどうにかなります。\n攻めすぎるとレールに届かなかったりするので注意。"],
+        [51,"ロゼッタてんもんだい",2,"コイン大量レールルート","コインがたくさん集まるレールルートです。\n1位スタートのときにコースの右側からスタートになるので、そのままこのルートを通るのが強い。","レール左JAはミニジャンプボタン。レール右JAはコントローラーを振って出しています。"],
+        [52,"アイスビルディング",3,"アイビル中盤のレール基本走法","アイビル中盤のレール基本走法です。\n加速中にJAすることを常に意識して走ります。","最初のCJを溜める前に空中JAを1回挟むと着地時の加速発生が少し遅れます。\n加速発生が遅れた分、CJ解放時に加速が残っていて速いです。"],
+        [53,"アイスビルディング",2,"壁走り（初級）","初期環境で使われていた壁走りです。上級者は壁の更に低い位置を走ります。","壁に対して垂直に入ると上方向に上るウォールランに、\n壁に対して平行に入ると高さを維持するウォールランになります。\nこの走法では高さを一定に保ちたいので、壁に対してソフトに、平行に入ることを意識します。"],
+        [54,"アイスビルディング",3,"低空壁走り→コーン隙間JA","壁走り初級に比べて低い位置を走り、コーンの隙間をJAで飛び越えます。","コーンからJAをするタイミングは先端すぎると事故りやすいです。\n先端から気持ち手前でJAを出すようにしましょう。\n手前のピンクのレールは先端でJAを出すと着地加速が長くなります。"],
+        [55,"アイスビルディング",3,"アイビルラスト空中JA→CJ","アイビルラストは複数回JAを出すよりもJA加速を利用してCJで高く飛んだほうが速いです。\n空中にいる時間が長いのでサンダーケアにもなる走法です。","CJを溜める前に空中JAを1回挟むと速い処理が出やすいです。\n着地しながらJAのモーションが出ることで加速の発生が遅れ、CJの解放時に加速が残りやすくなります。"],
+        [56,"ワリオシップ",4,"ダシュボCJ→木→壁キックNISC","ダシュボCJから木→壁キックと繋いでダートを飛び越えるNISC。\n最後にウォールランで加速が出ている動画の処理はやや上振れ。","木から壁に移ったあと、即壁でJAを出すのがコツ。\n壁の奥のほうに触れてしまうと壁JAが出ずに上のダートに着地してしまう。"],
+        [57,"ワリオシップ",3,"波合わせCJ壁レール→木","CJで壁に設置されているレールに乗り、木を経由することで水に触れている時間を最小限に抑える走法。\nCJの解放タイミングが難しい。","1周目、2周目、3周目の波の周期を覚えてしまうのが楽。\nCJの解放タイミングを迷わずに済む。"],
+        [58,"ワリオシップ",3,"水上レール乗り継ぎ","水上のレールを乗り継ぐことで水に触れている時間を無くす走法。\n最初のレールに着地するのがちょっと難しい。","ダシュボの斜めになっている部分に少し乗り上げて飛ぶと最初のレールに乗りやすい。"],
+        [59,"ワリオシップ",2,"上り坂ダシュボ+CJ","上り坂ダシュボ+CJで低く速い走法。","CJの解放タイミングがちょっとシビア。\n溜まった瞬間に解放するイメージ。"],
+        [60,"リバーサイドサファリ",2,"リバサのレール基本走法","リバサのレール基本走法。基本的にはここしか走らない。\n下ルートの水上ルートはめちゃくちゃ遅いので、レールが危険だと判断したら左の上ルートに逃げること。","水上でJAを出してレールに乗るときはコントローラーを振ってJAを出すと高さが安定する。"],
+        [61,"リバーサイドサファリ",3,"キノ2SCルート","レール基本走法から外れてキノ2を使ってSCをする走法。\nキノ3を持っていれば残ったキノ1でラストSCができる。","水上のドリフトにクセがあり難しい。\n1個目のキノコの使用位置によっては木箱直前で効果が切れてしまうので、早めに2個目を使ってしまったほうがいい。"],
+        [62,"ピーチスタジアム",3,"低土管横CJ","ピチスタで前を張る際に必要になる走法。土管の背が低く触れるのが少し難しい。","横CJは若干高さを抑えられるので、背の低い土管に触れやすくなる。"],
+        [63,"ピーチスタジアム",2,"右カーブインMTJA","緩い右カーブのインでJAを出せます。\n直進して出す方法もありますが、動画のようにMTJAで入ると落下しづらいです。","MTを解放する周辺ではずっとスティック左入力で落下だけはしないようなラインで入ります。"],
+        [64,"ピーチスタジアム",2,"右端レールMT突入JA","コース右端にあるレールにMTを出しながら突っ込み、JAを出します。","MTの出ている間にレールJAを出さないと速くなりません。"],
+        [65,"ピーチスタジアム",3,"スタダ直後CJ電灯2本","スタートダッシュ直後にCJをして電灯2本を経由して着地します。","一本目のポールに当たる際、CJで飛んでから降下している最中に当たると山なりのポールジャンプが出て遅くなります。\nCJで飛んで間もない上昇中に一本目のポールにぶつかりましょう。\n二本目のポールにぶつかった後、地面に着地する寸前に一回JAを挟むとその後のCJが速くなります。"],
+        [66,"ピーチスタジアム",2,"噴水壁JA→締めCJ","噴水の周りの壁に乗ってJAを出します。JA後に締めのCJを出すのを忘れずに。","ゴールラインを飛び越えるようにミニジャンプを出してCJを溜め始めると、ちょうど噴水に飛び乗れるタイミングでCJが溜まります。"],
+        [67,"ピーチビーチ",3,"海上浮き隙間ウォールラン","海上に設置されている浮きの隙間を縫ってウォールランから上に乗ります。\n水上を避けることができて速くなります。","壁の上のほうに着地できるようCJを解放します。\nウォールランを長くしすぎると壁に激突するので、すぐにJAを出します。"],
+        [68,"ソルティータウン",4,"滝ウォールラン→左上イン","滝をウォールランしてJAで左上のルートに向かいます。\n左上のルートはインを突くことができ、タイム短縮になります。","滝のウォールランからJAをするタイミングですが、滝と壁の境目あたりでJAを出します。壁の先端は飛びすぎて上手くいきません。\n左上に着地する寸前にミニジャンプを入れて左JAを出します。着地したら左ドリフトと同時にブレーキを長めに踏んでラインを調整しつつ、MT即開放。\nレールの側面に斜めに入ってウォールラン。レールに乗ったら左JAで成功です。"],
+        [69,"ソルティータウン",3,"地上際CJ→左上レール","水上でCJを溜めて壁を伝って左上のレールに乗ります。\nグライダーも込みで長く水上を避けることができ、タイム短縮になります。\nゴール前のウォールランも忘れずに。","ギリギリ地上からCJを溜め始めます。水上では浮き沈みで車体が地面から離れてCJの溜まりが遅くなるので注意が必要です。"],
+        [70,"ソルティータウン",2,"キノコCJ左上レール","水上でCJを溜めずに済むキノコCJルートです。ダート通れるうえにレールから早めに左に降りることで左のイン攻めもできています。","水上からCJするよりも簡単です。\n壁に垂直に入りすぎるとウォールランにならないので、CJ解放後の空中で右JAを1回挟むことをおすすめします。"],
+        [71,"ディノディノジャングル",4,"グライダー中キノコ→インレール","上ルートからグライダーで飛んでいる最中にキノコを使い、木箱SCのインに設置されているレールに飛び乗ります。","グライダーで飛び立ったらまずはスティックニュートラルでゆっくり降下します。\n高度がレールと同じくらいになるタイミングでスティック下入力 + キノコ使用。\nグライダーはルート補正で自動的に左にそれてしまうので、場合によってはレール直前に空中右JAを出してレールに乗りに行きます。\nレールに乗ってからは看板2枚の直前の直線レールに入った瞬間にJA。ここのJAが遅いと看板にぶつかって高く跳ねたりします。"],
+        [72,"ディノディノジャングル",2,"恐竜右前足ポール","1周目にいる恐竜の右前足ポールを使う走法。\nコインを多く集めることができ、1位スタートの時はこの走法がおすすめです。","恐竜の顔の判定は見た目よりも大きいです。\n左から回り込むように右前足に触りに行くようにしましょう。"],
+        [73,"ディノディノジャングル",2,"右壁ウォールラン（2・3周目）","恐竜のいる広場中央を避け、右の壁に向かってウォールランをする走法です。\n2周目と3周目には邪魔な位置に恐竜が歩いてくるので、この走法がおすすめです。","1個目のJAをジャンプ台の先端で出してしまうと、飛びすぎてレールに乗りづらくなります。\nジャンプ台の根本でJAをして低空で飛ぶようにしましょう。"],
+        [74,"ディノディノジャングル",3,"鉄板JA→恐竜レール4連JA","鉄板でJAを出したあと、恐竜のレール上で4回JAを出す走法。\n恐竜の首の角度によっては4回目のJAで高さを出すことができ、その後のレール処理につなげられます。","鉄板JAはミニジャンプ入力を少し遅らせると出やすいです。\n恐竜の上でのレールJAはニュートラル・右・右・ニュートラルの4回です。\nレールの急な上り坂に対して右JAを出すと即着地することができます。"],
+        [75,"ハテナしんでん",2,"キノコ1個CJダート抜け","一般的なキノコSCですが、キノコ1個だと加速が足りずにダートを噛んでしまいます。\nキノコを使うと同時にCJを溜めておいて、キノコ加速の切れ際に解放することでダートを抜けます。","特になし。"],
+        [76,"ハテナしんでん",2,"キノコ+SMTレール乗り","一般的なキノコSCですが、キノコ1個だと加速が足りずにダートを噛んでしまいます。\nキノコの加速中にSMTを解放してレールに乗ります。","キノコの加速中にSMTを解放しないと、ダートの噛みでドリフトが切れてしまいます。\nSMTは早めに解放するようにしましょう。"],
+        [77,"ハテナしんでん",3,"大右カーブUMT→CJレール","初手の大きな右カーブでUMTを溜めると、その後のCJで左カーブのレールに乗ることができます。","左端のコインを取りながらCJ解放するのがコツです。"],
+        [78,"プクプクフォールズ",3,"雲トランポリン解除JA","雲トランポリンの前でドリフトを入れて、トランポリンに触れる瞬間にドリフト解除+ミニジャンプ入力でJAを出すと、なぜか普通にJAを出すよりも速くなります。","その後の右レールルートのNISCにつなげるのが少し難しいです。\n空中で右にライン調整しましょう。"],
+        [79,"プクプクフォールズ",4,"コイン4枚回収NISC","コインを4枚回収できるNISCルートです。","レールに飛び乗る際は左の坂になっている部分に触れないようにしましょう。\nリングに触れる前のJAではしっかりMTで加速した上でJAを出してください。加速していない状態で飛ぶとリングに届きません。\nリングに触れた後のウォールランでは壁の上まで登り切らずにJAを出しましょう。壁の一番上には落下判定があり、稀に触れて落下してしまいます。"],
+        [80,"プクプクフォールズ",4,"最速ポールNISC","コインは回収できませんが最速のNISCルートです。","レール1回目のJAはミニジャンプ入力だとまれに不発するのでコントローラーを振って出しています。\nポールの下のほうに触れてしまうとその後のJAまで加速が持たないので、ポールの上のほうに触れられるように手前のレールでは踏み切ってください。\nリングに触れた後のウォールランでは壁の上まで登り切らずにJAを出しましょう。壁の一番上には落下判定があり、稀に触れて落下してしまいます。"],
+        [81,"ショーニューロード",3,"SMT+段差JAウォールラン","ダートをSMTで突っ切り、インの段差でJAを出したあとウォールランでダートを飛び越えます。\nウォールランのあと竹のレールに乗るのが最速ルートですが、めちゃくちゃ難しいので飛んじゃって全然いいです。","奥のほうの壁に飛び込むと落下判定をもらいやすいです。\nあまり右に角度は付けずにウォールランしましょう。"],
+        [82,"ショーニューロード",5,"木3本経由NISC","ウォールランから木を3本経由してインのダートに着地する走法です。\n非常に難しいうえにアイテムも取れませんが、大きくタイムを短縮することができます。","以下の流れで入力を意識しています\n①左側の水地面→岩地面の乗り継ぎは気合\n②岩地面から左の壁へ飛ぶときは、右から左へ角度を大きくつけることを意識します\n③ウォールラン中は左入力\n④ウォールランから離れたら次の木へライン調整しつつJA\n⑤1本目の木は中央左寄りを触れる\n⑥2本目の木は頭で枝分かれの根本に触れる（脇と呼んでいる）\n⑦3本目の木は曲がっている部分目掛けて触れる（肘と呼んでいる）\n\nよくある失敗1 : 2本目の木に頭で触れることができない\n→ ウォールラン手前の岩の飛び方で角度が左に付けられていません。2本目の触れる位置が中央左寄りでなく左端になってしまっています。\n\nよくある失敗2 : 2本目に触れたあと提灯レールに誘拐される\n→ 2本目の触れる位置が低すぎます。よくある失敗1を見て2本目の木には頭で触れるように徹底してください。"],
+        [83,"ショーニューロード",2,"CJダート飛び越え","CJでダートを飛んで通過します。ダートを噛む時間が長めですが通常ルートの水上を走るより全然速いです。","アウトインのラインを意識してCJを溜めます。\nアウトインすぎてインの壁に一瞬ウォールランしてしまっても全然速いです。\nダートから出るときのJAは出づらいですが、先端を狙ってミニジャンプ入力をすれば出ます。"],
+        [84,"おばけシネマ",4,"入水CJ→ラストSCポール","水上に着地すると同時にCJを溜め始め、ラストのSCにCJで突っ込んでポール経由でダートを飛び越えます。","以下の流れで入力を意識しています\n①左に配置されている岩の右端に向かってJAを出す\n②水に触れる寸前までスティック入力で岩の右端にラインを合わせる\n③水に触れる瞬間にスティックをニュートラルに戻し、CJ溜めを開始\n④水に沈み切ったタイミングでスティック右入力\n⑤岩の水中に沈んでいる部分に少し触れつつラインを調整してポールに向かう\n⑥ダートに触れる瞬間に右CJ\n⑦空中で2回右JAしてライン調整"],
+        [85,"おばけシネマ",3,"細い岩経由水上回避","このゲームは水上がめちゃくちゃ遅いです。水上を避けるために細い岩を経由していきます。","最初に入水したときはコントローラーを振ってJAを出して岩に着地します。コントローラーを振ることで高度が安定し、岩にうまく着地できます。\n2周目はパタテンテンが空中を飛んでいて、2個目の岩JAでぶつかりやすいので注意しましょう。"],
+        [86,"おばけシネマ",2,"上り坂ラストダシュボCJ","上り坂にある最後のダシュボでCJを解放するとタイム短縮になります。","最後から2枚目のダシュボからCJ溜め開始、最後のダシュボに触れた瞬間にCJ解放します。"],
+        [87,"おばけシネマ",3,"インレール最速ルート","コインを取ることができませんが、インのレールを通ることで最速ルートとなります。","レール右JAを早めに出してレールの尖っている部分の右側に着地することで加速が出て最速処理となりますが、\n難しいのであまり狙わなくて良いです。"],
+        [88,"おばけシネマ",2,"インの溝JA","インの溝でJAを出すことができます。SMTの溜まらないカーブなのでJAを出すのがかなり速いです。","加速を出すことよりも落下しないことのほうが重要です。攻めすぎないようにしましょう。"],
+        [89,"ホネホネツイスター",3,"微段差3連JA→壁→ポール","ちょっとした段差で3回JAを出し、ウォールランからポールに繋いで加速を得る走法です。","1回目のJAはコントローラーを振っています。\n2回目のJAはMTを若干早出ししつつミニジャンプ入力は遅めです。\n3回目のJAは壁に近すぎない位置で出すことと、遅めミニジャンプ入力を意識しています。"],
+        [90,"ホネホネツイスター",3,"CJウォールランマグマ越え","CJでウォールランしてマグマを飛び越える走法です。","金網の継ぎ目でミニジャンプを出してCJを溜め始めるとちょうどマグマの前で溜まります。\nウォールランは気持ち長めに壁を走って、赤ターボが溜まった状態でJAをするようにしましょう。"],
+        [91,"ホネホネツイスター",2,"マグマ付近段差JA","マグマ付近の段差を利用してJAを出す走法です。","左から右に入ることで段差と垂直に走れてJAが出やすくなります。段差の形状に注目してみてください。"],
+        [92,"ホネホネツイスター",3,"分岐左レールイン攻め","分岐の左にあるレールに乗ることでインを攻めることができタイム短縮となります。\n右ルートはめちゃくちゃ遅いので乗らないようにしましょう。","レールの判定が結構狭めです。手前のグライダーでラインが崩れると一気に乗りづらくなるので、グライダーの段階からレールを意識しましょう。\n余談ですが、動画のようにレールのやや右側に飛び込んで着地直前に左JAを挟むと加速ディレイが発生し、レールから降りる際の右JAまで加速が続くので速くなります。"],
+        [93,"ホネホネツイスター",4,"分岐左CJ→ダートJA→壁","左の分岐からさらに左にCJで飛び、ダートの段差でJAからウォールランでマグマを越える走法です。\n締めにちょっとした段差でJAを出します。","CJを溜めている間はスティック左入力、解放する瞬間にニュートラルに戻しています。\nジャンプ台先端でCJ解放しないと左の出っ張った岩に触れて事故りやすい印象です。\nダートのJAは先端意識でミニジャンプ入力すると出やすいです。\n最後の隠れJAは右から左へ中央線に対して垂直に横断するイメージで入ると出やすいです。"],
+        [94,"ホネホネツイスター",3,"台地着地妥協走法","93の妥協走法です。ウォールランから台地に着地することでJA回数を増やしつつインを攻められます。","壁に近すぎる位置からJAを出そうとすると事故りやすい印象です。"],
+        [95,"モーモーカントリー",3,"キノコCJ木経由SC","ダート手前の段差に向かってキノコCJをすることで高く飛び、木を経由してダートを飛び越えるSCです。","木の左側には落下判定があります。木の右端に触れるようにしましょう。"],
+        [96,"モーモーカントリー",3,"コイン+左CJ牛経由NISC","ジャンプ台にあるコインを取りながら左CJで飛ぶことで牛を経由して飛距離を伸ばし、ダートをやり過ごすNISCです。","コイン枚数が0枚～15枚あたりの状態ではコイン+左CJで大抵牛に着地できます。\nコインが20枚あると飛び越してしまいがちですが、飛び越しても全然速いので狙っていきましょう。\nダートでMTJAを出すのは少し難しいですが慣れで頑張ってください。"],
+        [97,"モーモーカントリー",2,"微段差2連JA","ちょっとした段差で2連JAを出す走法です。","1回目のJAも2回目のJAもコントローラーを振って出しています。"],
+        [98,"チョコマウンテン",3,"SMT+ミニジャン落下沼越え","SMT + ミニジャンプで落下する沼を飛び越えます。","SMTを溜めるのが少し難しいです。手前のジャンプ台で車体を左に向けて、SMTを溜めるための角度を稼いでおきましょう。\nSMTはなるべく遅め解放が良いです。沼を抜けた先で一瞬SMTが残ってると素早く復帰できます。"],
+        [99,"チョコマウンテン",4,"SMT+CJ+上り坂沼越えNISC","SMTの加速にCJと上り坂を合わせて高くジャンプし、ダートの沼を飛び越えるNISCです。","SMTを溜めるラインが命です。\n最初のコインを空中で取るようにミニジャンプで左ドリフト開始。\n左カーブのイン付きした後はアウト入力のみで過ごし、右の壁の柱を目印にSMT解放 + ミニジャンプでCJ溜め開始。\nCJが溜まったら即開放。ジャンプ台のコインが取れるとさらに飛びやすい気がします。\n空中に出たら左JAを連打。"],
+        [100,"チョコマウンテン",3,"カーブインレールSMT乗り","カーブのインに設置されているレールにSMT解放しつつ乗り、上りで左JAを出すことでさらにインを突く走法です。","左端のシングルアイテムボックスを中心で割ってから入ると乗りやすいです。落石の周期が悪いときは無理に狙わないようにしましょう。"],
+        [101,"キノピオファクトリー",2,"コンベア後右カーブインレール","コンベア地帯直後の右カーブのインに設置されているレールに乗ることでインを攻めることができます。","レール2回目のJAはコントローラーを振って早めに出しています。\n早めにJAを出さないと直後のダシュボを飛び越してしまいます。"],
+        [102,"キノピオファクトリー",3,"逆走コンベアイン地面走り","逆方向に動いているベルトコンベアのインにある地面を走ることで、逆走コンベアの影響を受けずに走れます。","1回目の壁当てが重要です。\nJAから左入力ドリフト強めで壁にぶつかり、そこからは地道なライン調整でコンベアを避けます。"],
+        [103,"キノピオファクトリー",3,"鉄骨2本→ブルドーザーレール","鉄骨レール2本からブルドーザーレールを経由してダートを飛び越える走法です。","ブルドーザーの周期によって後半の走法が変わります。\n動画では1周目、2周目、3周目にありがちな周期の走法を紹介しています。"],
+        [104,"クッパキャッスル",4,"矢印電飾ポールマグマ越え①","矢印の電飾のポール判定を利用してマグマを飛び越える走法です。","専用解説動画: https://youtu.be/OMZXPhVSUxY","OMZXPhVSUxY"],
+        [105,"クッパキャッスル",4,"矢印電飾ポールマグマ越え②","矢印の電飾のポール判定を利用してマグマを飛び越える走法です。","専用解説動画: https://youtu.be/Kd8TFpiFGUw","Kd8TFpiFGUw"],
+        [106,"クッパキャッスル",4,"イン崖ウォールランJA","インの崖に飛び込みウォールランJAでインを飛ぶ走法です。","「ダートの山の頂点」と「奥に見える岩の最も出っ張っている部分のやや右」を直線で結んだラインで飛びます。\n飛んでいる間はほぼニュートラル。壁に触れる直前から左入力。\n壁の先端でJAを出して空中では右JA連打。"],
+        [107,"クッパキャッスル",2,"マグマ付近微段差JA","マグマ付近のちょっとした段差でJAを出します。","マグマにギリ触れないくらいの位置を走りつつミニジャンプ入力すれば簡単に出ます。"],
+        [108,"どんぐりツリーハウス",3,"ジャンプ台レール右JA乗り移り","ジャンプ台になっているレールから右JAで次のレールに飛び乗る走法です。","加速が乗っている状態じゃないと次のレールに届きません。\n手前のUMTを引っ張って、加速が出ている状態で飛びましょう。\nUMT早め解放 + 上り坂CJの加速で飛ぶのが最速です。"],
+        [109,"どんぐりツリーハウス",3,"グライダー→イン壁JA葉着地","グライダーからゆるい左カーブのイン壁にJAで飛びつくことでインを突ける走法です。","壁に近づいたら左から右へ壁から離れるようなラインで滑空しつつ左JAで壁に飛びつくと良い高さで葉に着地できます。"],
+        [110,"どんぐりツリーハウス",5,"壁→縦JA→壁→縦JA→壁NISC","ウォールラン→空中JA→ウォールラン→空中JA→ウォールランという特殊な動作でダートを越えるNISCです。","レールからレールに飛び乗ったあと、4つある白い花の2個目と3個目の間で左JAを出します。\n左JAを出してからはずっと左入力で、左JAを出した瞬間にアクセルボタンを離し、\nウォールランが離れたタイミングでコントローラーを振って縦JA、\n次のウォールランから飛び出したタイミングでもう一度コントローラーを振って縦JA。\n\nコイン枚数が15枚以上くらい集まっている場合はアクセルを離すだけでなくウォールラン中にブレーキを踏んでスピードを落とす必要があります。"],
+        [111,"どんぐりツリーハウス",4,"下降りCJ→ポール→壁NISC","110のレールを経由せず下に降りて、CJからポールジャンプでウォールランを狙うNISCです。","レールから葉っぱに降りるタイミングで空中JAを出す以外にJAを出す場所はありません。\nレール→葉っぱ→地面に降りている間はスティック左入力ですが、地面に着く寸前にスティックをニュートラルに戻してCJ溜めに入ります。CJを溜め始めたら再度スティック左入力で左の壁に向かいます。"],
+        [112,"どんぐりツリーハウス",2,"どんツリのレール基本走法","どんツリのレール基本走法です。","1本目のツタでは1枚目のコインを取る瞬間に左JA + 空中左JAで綺麗に2本目のツタに着地できます。\n2本目のツタではツタの色が白くなっている部分の手前で左JA + 空中左JAを出すと3本目のツタに着地できます。"],
+        [113,"どんぐりツリーハウス",3,"2本目ツタキノコ右JA崖越え","2本目のツタの左カーブでキノコを使って右JAをすると崖を飛び越えることができます。","右JAのタイミングは結構シビアです。1枚目のコインを取る瞬間に右JAをして、飛んだら左右JAでライン調整をします。"],
+        [114,"マリオサーキット",2,"土管インSMT→塀上JA","土管のインにあるダートにSMTで突っ込みます。その後のジャンプ台から飛んだあとは塀の上に着地することでJAの回数を増やせます。","ダートに入る前に余裕をもってSMTを解放しましょう。\nインの壁にぶつかると大きく減速しますが、土管に触ってもあまり減速はありません。"],
+        [115,"マリオサーキット",3,"ラストカーブ塀乗りダート越え","ラストカーブにあるダートを塀に飛び乗ることで通過します。","ダートに一瞬入ってからCJすると乗りやすいです。\n塀の上から右にハンドリングで曲がるタイミングがちょっとわかりづらいので練習してください。"],
+        [116,"レインボーロード",1,"最初グライダー下入力加速","最初のグライダーでは、JAの加速時間中にスティックを下に入れて上昇することで、下降中に加速を得ることができます。","特になし。"],
+        [117,"レインボーロード",2,"1周目最後分岐右→左飛び移り","一周目の最後にある分岐は右ルートが最速です。分岐終盤に右ルートから左ルートに飛び移ることができます。","手前の右カーブでSMTを出し、そのまま直進して飛ぶのが最速ですが、\n動画のように左ドリフトで切り返してMTJAをするのが簡単でおすすめです。"],
+        [118,"レインボーロード",2,"2周目水上浅瀬着地","2周目にある水上地帯では、ダートの近くの浅い水上に着地することで水中の減速を最小限に抑えることができます。","ダート付近の水に着地するだけ。ダートに近づきすぎるとダートの減速をもらうので気を付けましょう。"],
+        [119,"レインボーロード",1,"4周目初めグライダー青加速","4周目の初めにあるグライダーでは、青加速が出るまでスティック下入力をして高度を上げるのが最速走法になります。","特になし。"],
+        [120,"レインボーロード",4,"4周目終盤ポールNISC","4周目終盤にあるポールを利用したNISC。\n地面に着地してCJで入る方法とグライダーから右JAで入る方法がありますが、僕は後者を実戦で使っています。\nタイム的にはCJのほうが速いですが、SSを取らずに済む点や設置アイテムに当たりづらい点でグライダーNISCに利があると考えています。","コースの左下目掛けてグライダーをコントロールします。\nコースの下側に大きく突き出ている柱に向かって右JAを出して壁に張り付き、\nウォールランで登って先端JAを出してポールに向かいます。\nポールに触った後は左に行き過ぎると落下しやすいので注意です。"],
+        [121,"道中: サンサン→マリブラ",3,"逆走マリブラ入りキノコSC","サンサンさばく → マリオブラザーズサーキットが練習に便利です。\n逆走マリブサの入りにあるキノコSCです。失敗したときのリスクが高いですが大きくタイムを短縮することができます。","ゴールラインの右側から緑色のレールの左側に向かって入って上り坂の先端で右JAを出すと成功しやすいです。"],
+        [122,"道中: サンサン→マリブラ",3,"インダートCJウォールラン","サンサンさばく → マリオブラザーズサーキットが練習に便利です。\nインにあるダートをCJウォールランすることで飛び越えるNISCです。","張り付くべき壁の面がどこなのかを確認しましょう。"],
+        [123,"道中: ノコビ→トロフィー",3,"左分岐左レール→屋上登り","ノコノコビーチ → トロフィーシティが練習に便利です。\n左分岐の左側に上に登れるレールがあります。\nレールで早めに左JAを出してウォールラン中にJAをすることで素早く屋上にのぼることができます。","レールは建物の影に隠れていて見づらいです。実際に走ってみて場所を覚えておきましょう。"],
+        [124,"道中: ノコビ→トロフィー",3,"SC直後赤レール→屋上","ノコノコビーチ → トロフィーシティが練習に便利です。\nSC直後の赤レールから右JAを出すことで屋上に乗ることができます。\n屋上をつたうことでカーブを直線的に走ることができます。","赤レールのコインを取った瞬間に右JA+空中右JAで壁に張り付き、上り切ったあとに空中でJAを出します。"],
+        [125,"道中: ノコビ→トロフィー",4,"赤レール→三角旗ロープ→ポール","ノコノコビーチ → トロフィーシティが練習に便利です。\nカーブ終わりのアウトにある赤レールから三角旗のロープに飛び移り、先端のポールに触れながら右JAを出すことでダートを飛び越えます。\nダートを飛び越える過程でクリボーの頭を踏めると最速となります。","赤レールでは先端で右JAを出そうとすると右に飛べないことがあります。先端より気持ち手前で右JAを出すと良いです。\n三角旗のロープには落下判定が設定されており、赤い旗周辺のロープに着地するとジュゲムに釣られることがあります。赤い旗の奥に着地するためには、手前の赤レールに乗る際のCJを遅らせると良いです。CJの加速が乗っている状態で赤レールから右JAを出すことで飛距離が伸び、赤い旗の奥に着地しやすくなります。"],
+        [126,"道中: ピチスタ→トロフィー",3,"右レール屋根上→ロープルート","ピーチスタジアム → トロフィーシティが練習に便利です。\nアイテムボックス手前の右レールから屋根の上ルートへ分岐することができます。\n屋根ルートはJAの回数が増えるうえにカーブのインを通ることができタイムの短縮になります。\nその後のロープルートも同じくインを突くことができ、JAの回数を増やせます。","入口のレールの位置を覚えておきましょう。\n動画では段差JA + CJでレールの途中から乗る最速の走法ですが、若干難しいので素直に最初からレールに乗ってしまっても良いと思います。"],
+        [127,"道中: ピチスタ→トロフィー",3,"終盤ポールジャンプ最短","ピーチスタジアム → トロフィーシティが練習に便利です。\n終盤にあるレールに囲まれた道を離脱してポールジャンプで最短ルートを走る走法です。","オレンジ色のスパナでは左JAを出しています。スパナの先端で左JAを出してしまうと真っすぐ飛んでしまうので、スパナの真ん中あたりで左JAを出すようにしましょう。\nその後のレールではコインを取った後の上り坂の中腹あたりで左JAすることを意識しています。"],
+        [128,"道中: マリブラ→サンサン",3,"ジャンプ台左MTJA→岩CJ壁走り","マリオブラザーズサーキット → サンサンさばくが練習に便利です。\nジャンプ台から左側に向かってMTJAをすることでダートを飛び越えます。\n岩にCJで飛び乗ってウォールランをすることでインのダートをやり過ごします。","ジャンプ台から先の地面が見えない状態で飛ぶので、コースの地形をよく覚えておきましょう。"],
+        [129,"道中: ワリスタ→ヘイカニ",2,"宮殿入口階段2連JA","ワリオスタジアム → ヘイホーカーニバルが練習に便利です。\n宮殿の入り口にある階段は手前と先端の2か所でJAが出ます。","階段の手前でJAを出すときはMTなどなんでもいいので加速状態であることが大事です。\n加速状態じゃないとちょっと出づらくなります。"],
+        [130,"道中: ワリスタ→ヘイカニ",3,"ロープ→イン赤レール→CJ壁","ワリオスタジアム → ヘイホーカーニバルが練習に便利です。\nジャンプ台からロープに着地。ロープからインの赤レールに乗り移ってJAを複数回出します。\n最後のカーブのインにあるダートはCJからウォールランで飛び越えます。","赤レールで最後に右に飛ぶとき、気持ち早めに飛んでおくと一瞬緑のダートを踏むことができ、その後の右ドリフトで膨らまずに済みます。"],
+        [131,"道中: クッパ城→ワリスタ",3,"カーブインレール飛び移り","クッパキャッスル → ワリオスタジアムが練習に便利です。\nカーブのインにあるレールに飛び移ることでタイム短縮になります。","レールに登ってから現れるレールの繋ぎ目を過ぎてからJAを出すことでちょうど次のレールに乗れます。\nタイミングがやや難しいので、アドリブで飛ぶのではなくレールの模様でタイミングを計りましょう。"],
+        [132,"道中: ソルティー→スノー",2,"上り坂弱ダッシュフードSC","ソルティータウン → DKスノーマウンテンが練習に便利です。\nSCの途中にある上り坂を利用することで効果の弱いダッシュフードでもSCを行うことができます。","上り坂はインを突きすぎると落下判定に触れてしまいます。何度か落下してみて感覚をつかみましょう。"],
+        [133,"道中: ソルティー→スノー",4,"コイン加速CJ→スパナ→ポールNISC","ソルティータウン → DKスノーマウンテンが練習に便利です。\nコインの加速を利用してCJの飛距離を伸ばすことで、ダートのインにあるレールに車体が届きます。\nオレンジ色のスパナで左JAを出し、空中で何度も左JAを出すことで崖の上を飛び越えられます。\nその後のポールNISCも忘れずに。","左端のコインから右CJを出してレールに向かうか、\n中央のコインからニュートラルCJを出してレールに向かうか好みの分かれるところです。\n動画では後者を採用しています。\n\nよくあるミス : レールに乗る前にジュゲムに釣られてしまう、旗に触れてレールを飛び越してしまう\n→ 最初からインに入りすぎです。アウトインで旗を大回りしてレール着地を目指しましょう。"],
+        [134,"道中: ワリシ→ソルティー",4,"コイン加速CJ→ポール2本レールSC","ワリオシップ → ソルティータウンが練習に便利です。\nコインの加速を利用してCJの飛距離を伸ばすことで、ポールを2本経由してレールSCを行います。","コインを取りながら右CJでポールに触る部分が一番難しいです。ポールに触れれば高く跳ねるので、空中で軌道を調整しやすくなります。"],
+        [135,"道中: ホネホネ→マリサ",3,"ジャンプ台左CJポールゴール","ホネホネツイスター → マリオサーキットが練習に便利です。\nジャンプ台で左CJを出してポールを触った勢いでそのままゴールします。","SMTでダートを突っ切った直後にCJを溜めるのがやや難しいです。\n手前のNISCは気持ちアウトインで入るようにするとCJのラインが整います。"]
+      ];
+
+      const TECHNIQUES = TECH_RAW.map(([id, course, diff, title, desc, tips, vid]) => ({
+        id, course, diff, title, desc, tips, vid: vid || MAIN_VIDEO_ID
+      }));
+
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+        });
+      });
+
+      if (window.location.protocol === 'file:') {
+        document.getElementById('fileProtocolNotice').style.display = 'flex';
+      }
+
+      // ========================
+      // 1. 戦績・サンダーメモロジック
+      // ========================
+      const worldMapEl = document.getElementById('worldMap');
+      const catTabsEl = document.getElementById('catTabs');
+      const courseSearchInput = document.getElementById('courseSearchInput');
+      const startDisplay = document.getElementById('startDisplay');
+      const goalDisplay = document.getElementById('goalDisplay');
+      const customStartInput = document.getElementById('customStartInput');
+      const customGoalInput = document.getElementById('customGoalInput');
+      const thunderGridEl = document.getElementById('thunderGrid');
+      const selectedThunderBar = document.getElementById('selectedThunderBar');
+      const timingGroup = document.getElementById('timingGroup');
+      const rankGridEl = document.getElementById('rankGrid');
+      const rankDisplay = document.getElementById('rankDisplay');
+      const raceForm = document.getElementById('raceForm');
+      const editIdInput = document.getElementById('editId');
+      const dateInput = document.getElementById('dateInput');
+      const memoInput = document.getElementById('memoInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const cancelEditBtn = document.getElementById('cancelEditBtn');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewMatchMode = document.getElementById('previewMatchMode');
+      const previewStatsBox = document.getElementById('previewStatsBox');
+      const previewList = document.getElementById('previewList');
+      const taSortSelect = document.getElementById('taSortSelect');
+      const taGoalGrid = document.getElementById('taGoalGrid');
+      const courseRecentAvgGrid = document.getElementById('courseRecentAvgGrid');
+      const filterStartSelect = document.getElementById('filterStartSelect');
+      const filterGoalSelect = document.getElementById('filterGoalSelect');
+      const searchInput = document.getElementById('searchInput');
+      const rankFilter = document.getElementById('rankFilter');
+      const thunderFilter = document.getElementById('thunderFilter');
+      const searchThunderStats = document.getElementById('searchThunderStats');
+      const logContainer = document.getElementById('logContainer');
+      const totalCountLabel = document.getElementById('totalCountLabel');
+      const logSearchSection = document.getElementById('logSearchSection');
+
+      const COURSE_MAP = new Map(COURSES.map(c => [c.name, c]));
+      let startCourse = ''; let goalCourse = ''; let clickPhase = 'start';
+      let currentCat = 'all'; let currentModifier = ''; let selectedThunders = []; let selectedRank = null;
+
+      function getTodayString() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+      function formatShortDate(dateStr) {
+        const parts = dateStr.split('-');
+        return parts.length === 3 ? `${Number(parts[1])}/${Number(parts[2])}` : dateStr;
+      }
+      function normalizeItem(x) {
+        if (!x || !x.date) return null;
+        if (x.start) {
+          return {
+            id: x.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            date: x.date, start: x.start, goal: x.goal && x.goal !== x.start ? x.goal : '',
+            rank: typeof x.rank === 'number' ? x.rank : null,
+            thunders: Array.isArray(x.thunders) ? x.thunders : [], memo: x.memo || '', createdAt: x.createdAt || Date.now()
+          };
+        }
+        if (x.course) {
+          return {
+            id: x.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            date: x.date, start: x.course, goal: '',
+            rank: typeof x.rank === 'number' ? x.rank : null,
+            thunders: x.thunder ? [x.thunder] : [], memo: x.memo || '', createdAt: x.createdAt || Date.now()
+          };
+        }
+        return null;
+      }
+      function loadLogs() {
+        let current = [];
+        try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); if (Array.isArray(p)) current = p.map(normalizeItem).filter(Boolean); } } catch { current = []; }
+        try {
+          const legacyRaw = localStorage.getItem(LEGACY_KEY_V1);
+          if (legacyRaw) {
+            const legacyParsed = JSON.parse(legacyRaw);
+            if (Array.isArray(legacyParsed)) {
+              const ids = new Set(current.map(i => i.id));
+              legacyParsed.forEach(o => { const n = normalizeItem(o); if (n && !ids.has(n.id)) { current.push(n); ids.add(n.id); } });
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+            }
+          }
+        } catch {}
+        return current;
+      }
+      function saveLogs(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+      let logs = loadLogs();
+      dateInput.value = getTodayString();
+
+      function getActiveRoute() {
+        const s = customStartInput.value.trim() || startCourse;
+        const rawG = customGoalInput.value.trim() || goalCourse;
+        return { start: s, goal: rawG && rawG !== s ? rawG : '' };
+      }
+      function formatRouteLabel(start, goal) {
+        if (!start && !goal) return '未設定';
+        return !goal || start === goal ? start : `${start} → ${goal}`;
+      }
+      function getEffectiveGoal(item) { return item.goal && item.goal !== item.start ? item.goal : item.start; }
+      function getRelatedLogs(start, goal, mode) {
+        if (!start && !goal) return [];
+        const cleanGoal = goal && goal !== start ? goal : '';
+        return logs.filter(item => {
+          const itemGoal = item.goal && item.goal !== item.start ? item.goal : '';
+          if (mode === 'exact') return item.start === start && itemGoal === cleanGoal;
+          const targets = [start, cleanGoal].filter(Boolean);
+          return targets.some(t => item.start === t || itemGoal === t);
+        }).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+      }
+      function calcRecent5Avg(items) {
+        const sortedRanked = [...items].filter(x => typeof x.rank === 'number').sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt).slice(0, 5);
+        if (sortedRanked.length === 0) return null;
+        const avg = sortedRanked.reduce((s, x) => s + x.rank, 0) / sortedRanked.length;
+        return { avg: avg.toFixed(1), num: avg, count: sortedRanked.length };
+      }
+      function calcAllAvg(items) {
+        const ranked = items.filter(x => typeof x.rank === 'number');
+        if (ranked.length === 0) return null;
+        const avg = ranked.reduce((s, x) => s + x.rank, 0) / ranked.length;
+        return { avg: avg.toFixed(1), num: avg, count: ranked.length };
+      }
+      function createRankBadge(rank) {
+        const span = document.createElement('span'); span.className = 'rank-badge';
+        if (!rank) { span.textContent = '-'; span.style.color = 'var(--text-muted)'; return span; }
+        span.textContent = `${rank}位`;
+        if (rank === 1) span.classList.add('r1'); else if (rank === 2) span.classList.add('r2');
+        else if (rank === 3) span.classList.add('r3'); else if (rank <= 6) span.classList.add('rtop');
+        else if (rank >= 16) span.classList.add('rlow');
+        return span;
+      }
+      function renderThunderRateBox(container, targetLogs, titleText) {
+        container.innerHTML = '';
+        if (!targetLogs || targetLogs.length === 0) return;
+        const totalRaces = targetLogs.length;
+        const thunderRaces = targetLogs.filter(x => x.thunders && x.thunders.length > 0).length;
+        const counts = {}; let totalEvents = 0;
+        targetLogs.forEach(item => (item.thunders || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; totalEvents++; }));
+        const box = document.createElement('div'); box.className = 'thunder-stats-box';
+        const header = document.createElement('div'); header.className = 'thunder-stats-header';
+        const left = document.createElement('span'); left.textContent = titleText;
+        const right = document.createElement('span'); right.style.color = 'var(--text-muted)';
+        right.textContent = `対象 ${totalRaces}レース中 ${thunderRaces}回発生 (${((thunderRaces / totalRaces) * 100).toFixed(0)}%)`;
+        header.appendChild(left); header.appendChild(right); box.appendChild(header);
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        if (sorted.length === 0) {
+          const msg = document.createElement('div'); msg.style.cssText = 'font-size:0.78rem; color:var(--text-muted);'; msg.textContent = 'サンダーの記録がありません。';
+          box.appendChild(msg); container.appendChild(box); return;
+        }
+        const list = document.createElement('div'); list.className = 'thunder-rate-list';
+        sorted.forEach(([pos, cnt]) => {
+          const pctRace = ((cnt / totalRaces) * 100).toFixed(1);
+          const pctThunder = ((cnt / totalEvents) * 100).toFixed(1);
+          const itemEl = document.createElement('div'); itemEl.className = 'rate-item';
+          const top = document.createElement('div'); top.className = 'rate-top';
+          const posEl = document.createElement('span'); posEl.className = 'rate-pos'; posEl.textContent = `${pos}サンダー`;
+          const pctEl = document.createElement('span'); pctEl.className = 'rate-pct'; pctEl.textContent = `${pctRace}% (${cnt}/${totalRaces}戦)`;
+          top.appendChild(posEl); top.appendChild(pctEl);
+          const sub = document.createElement('div'); sub.className = 'rate-sub'; sub.textContent = `サンダー発生内の割合: ${pctThunder}%`;
+          const barBg = document.createElement('div'); barBg.className = 'rate-bar-bg';
+          const barFill = document.createElement('div'); barFill.className = 'rate-bar-fill'; barFill.style.width = `${Math.min(100, Number(pctRace))}%`;
+          barBg.appendChild(barFill); itemEl.appendChild(top); itemEl.appendChild(sub); itemEl.appendChild(barBg); list.appendChild(itemEl);
+        });
+        box.appendChild(list); container.appendChild(box);
+      }
+
+      function renderRouteBanner() {
+        const { start, goal } = getActiveRoute();
+        startDisplay.textContent = start || '未選択';
+        goalDisplay.textContent = !start ? '未選択（周回可）' : (!goal ? `${start}（周回）` : goal);
+      }
+      function renderWorldMap() {
+        const q = courseSearchInput.value.trim().toLowerCase();
+        const { start, goal } = getActiveRoute();
+        const loopLogsMap = {};
+        logs.forEach(l => { if ((!l.goal || l.goal === l.start) && l.start) { if (!loopLogsMap[l.start]) loopLogsMap[l.start] = []; loopLogsMap[l.start].push(l); } });
+        worldMapEl.innerHTML = '';
+        COURSES.forEach(c => {
+          if (!q && currentCat !== 'all' && c.cat !== currentCat) return;
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'course-node';
+          if (q && !c.name.toLowerCase().includes(q) && !c.alias.toLowerCase().includes(q)) btn.classList.add('dimmed');
+          const isStart = start === c.name; const isGoal = goal === c.name;
+          if (isStart && isGoal) btn.classList.add('is-both'); else if (isStart) btn.classList.add('is-start'); else if (isGoal) btn.classList.add('is-goal');
+          if (isStart || isGoal) {
+            const badge = document.createElement('span'); badge.className = `node-badge ${isStart && isGoal ? 'both' : isStart ? 'start' : 'goal'}`;
+            badge.textContent = isStart && isGoal ? '周回' : isStart ? '始点' : '終点'; btn.appendChild(badge);
+          }
+          const thumb = document.createElement('div'); thumb.className = 'node-thumb'; thumb.style.background = c.bg; thumb.textContent = c.icon;
+          if (c.cat === 'remix') { const ver = document.createElement('span'); ver.className = 'node-thumb-ver'; ver.textContent = '1.9'; thumb.appendChild(ver); }
+          else if (c.cat === 'sfc') { const ver = document.createElement('span'); ver.className = 'node-thumb-ver sfc'; ver.textContent = 'SFC'; thumb.appendChild(ver); }
+          btn.appendChild(thumb);
+          const body = document.createElement('div'); body.className = 'node-body';
+          const nameEl = document.createElement('span'); nameEl.className = 'node-name'; nameEl.textContent = c.name; body.appendChild(nameEl);
+          const cLogs = loopLogsMap[c.name] || [];
+          if (cLogs.length > 0) {
+            const metaEl = document.createElement('span'); metaEl.className = 'node-meta';
+            const r5 = calcRecent5Avg(cLogs);
+            if (r5) { metaEl.appendChild(document.createTextNode(`周${cLogs.length}/`)); const avgSpan = document.createElement('span'); avgSpan.className = 'node-avg'; avgSpan.textContent = `${r5.avg}位`; metaEl.appendChild(avgSpan); }
+            else { metaEl.textContent = `周${cLogs.length}件`; }
+            body.appendChild(metaEl);
+          }
+          btn.appendChild(body);
+          btn.addEventListener('click', () => {
+            customStartInput.value = ''; customGoalInput.value = '';
+            if (clickPhase === 'start') { startCourse = c.name; goalCourse = ''; clickPhase = 'goal'; }
+            else { goalCourse = c.name === startCourse ? '' : c.name; clickPhase = 'start'; }
+            updateAllPanels();
+          });
+          worldMapEl.appendChild(btn);
+        });
+      }
+      function renderThunderGrid() {
+        const { start, goal } = getActiveRoute();
+        const related = getRelatedLogs(start, goal, previewMatchMode.value);
+        const boxCounts = {};
+        related.forEach(item => (item.thunders || []).forEach(t => { const m = t.match(/^(\d+-\d+)/); if (m) boxCounts[m[1]] = (boxCounts[m[1]] || 0) + 1; }));
+        thunderGridEl.innerHTML = '';
+        for (let lap = 1; lap <= 8; lap++) {
+          const row = document.createElement('div'); row.className = 'thunder-row';
+          const lapLabel = document.createElement('div'); lapLabel.className = 'lap-label'; lapLabel.textContent = `${lap}周`; row.appendChild(lapLabel);
+          for (let box = 1; box <= 4; box++) {
+            const baseKey = `${lap}-${box}`; const fullKey = `${baseKey}${currentModifier}`;
+            const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'box-btn';
+            if (selectedThunders.includes(fullKey)) btn.classList.add('selected');
+            const hist = boxCounts[baseKey] || 0;
+            if (hist >= 3) btn.classList.add('heat-3'); else if (hist === 2) btn.classList.add('heat-2'); else if (hist === 1) btn.classList.add('heat-1');
+            btn.textContent = baseKey;
+            if (hist > 0 && related.length > 0) { const span = document.createElement('span'); span.className = 'box-hist-count'; span.textContent = `${Math.round((hist / related.length) * 100)}%`; btn.appendChild(span); }
+            btn.addEventListener('click', () => { const idx = selectedThunders.indexOf(fullKey); if (idx >= 0) selectedThunders.splice(idx, 1); else selectedThunders.push(fullKey); renderThunderGrid(); renderSelectedThunderBar(); });
+            row.appendChild(btn);
+          }
+          thunderGridEl.appendChild(row);
+        }
+      }
+      function renderSelectedThunderBar() {
+        selectedThunderBar.innerHTML = '';
+        if (selectedThunders.length === 0) { const s = document.createElement('span'); s.style.cssText = 'font-size:0.78rem; color:var(--text-muted);'; s.textContent = '選択中: サンダーなし'; selectedThunderBar.appendChild(s); return; }
+        const label = document.createElement('span'); label.style.cssText = 'font-size:0.78rem; color:var(--text-muted);'; label.textContent = '選択中:'; selectedThunderBar.appendChild(label);
+        selectedThunders.forEach(t => {
+          const tag = document.createElement('span'); tag.className = 'thunder-tag'; tag.textContent = `${t}サンダー ×`;
+          tag.addEventListener('click', () => { selectedThunders = selectedThunders.filter(x => x !== t); renderThunderGrid(); renderSelectedThunderBar(); });
+          selectedThunderBar.appendChild(tag);
+        });
+      }
+      function renderRankGrid() {
+        rankDisplay.textContent = selectedRank ? `${selectedRank}位` : '未指定';
+        rankGridEl.innerHTML = '';
+        for (let r = 1; r <= 24; r++) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = `rank-btn rank-${r}`;
+          if (selectedRank === r) btn.classList.add('selected'); btn.textContent = String(r);
+          btn.addEventListener('click', () => { selectedRank = selectedRank === r ? null : r; renderRankGrid(); });
+          rankGridEl.appendChild(btn);
+        }
+      }
+      function renderPreviewPanel() {
+        const { start, goal } = getActiveRoute(); previewStatsBox.innerHTML = ''; previewList.innerHTML = '';
+        if (!start && !goal) {
+          previewTitle.textContent = '3. ルート予習・過去メモ（コースを選ぶと自動表示）';
+          const msg = document.createElement('div'); msg.style.cssText = 'color:var(--text-muted); font-size:0.84rem;';
+          msg.textContent = 'コースを選択すると、過去のサンダー出現割合・直近5レース平均順位・メモがここに表示されます。';
+          previewList.appendChild(msg); return;
+        }
+        const routeLabel = formatRouteLabel(start, goal);
+        const related = getRelatedLogs(start, goal, previewMatchMode.value);
+        const allAvg = calcAllAvg(related); const recent5 = calcRecent5Avg(related);
+        const parts = [`3. ルート予習: ${routeLabel}${!goal ? ' (周回)' : ''}（過去 ${related.length}件`];
+        if (recent5) parts.push(` / 直近${recent5.count}戦平均 ${recent5.avg}位`);
+        if (allAvg) parts.push(` / 全期間平均 ${allAvg.avg}位`);
+        previewTitle.textContent = parts.join('') + '）';
+        if (related.length === 0) { const m = document.createElement('div'); m.style.cssText = 'color:var(--text-muted); font-size:0.84rem;'; m.textContent = 'このコース／ルートの過去メモはまだありません。'; previewList.appendChild(m); return; }
+        renderThunderRateBox(previewStatsBox, related, `「${routeLabel}」のサンダー出現割合`);
+        related.forEach(item => {
+          const row = document.createElement('div'); row.className = 'preview-item';
+          const d = document.createElement('span'); d.className = 'preview-date'; d.textContent = formatShortDate(item.date); row.appendChild(d);
+          if (item.rank) row.appendChild(createRankBadge(item.rank));
+          const r = document.createElement('span'); r.className = 'preview-route'; r.textContent = formatRouteLabel(item.start, item.goal); row.appendChild(r);
+          (item.thunders || []).forEach(t => { const te = document.createElement('span'); te.className = 'thunder-badge'; te.textContent = `${t}サンダー`; row.appendChild(te); });
+          if (item.memo) { const me = document.createElement('span'); me.textContent = item.memo; row.appendChild(me); }
+          previewList.appendChild(row);
+        });
+      }
+      function renderTAGoalPanel() {
+        const goalGroups = {};
+        logs.forEach(l => {
+          if (!l.start) return;
+          const endCourse = getEffectiveGoal(l);
+          if (!goalGroups[endCourse]) goalGroups[endCourse] = { name: endCourse, items: [], loopCount: 0, routeCount: 0, skillCount: 0 };
+          const g = goalGroups[endCourse]; g.items.push(l);
+          if (l.goal && l.goal !== l.start) g.routeCount++; else g.loopCount++;
+          if (l.memo && (l.memo.includes('走力') || l.memo.includes('TA') || l.memo.includes('練習'))) g.skillCount++;
+        });
+        const entries = Object.values(goalGroups).map(g => { const r5 = calcRecent5Avg(g.items); const all = calcAllAvg(g.items); return { ...g, total: g.items.length, r5, all, r5Num: r5 ? r5.num : -1, allNum: all ? all.num : -1 }; });
+        const mode = taSortSelect.value;
+        entries.sort((a, b) => mode === 'recent5_desc' ? (b.r5Num - a.r5Num || b.skillCount - a.skillCount) : mode === 'avg_desc' ? (b.allNum - a.allNum || b.skillCount - a.skillCount) : mode === 'skill_desc' ? (b.skillCount - a.skillCount || b.r5Num - a.r5Num) : b.total - a.total);
+        taGoalGrid.innerHTML = '';
+        if (entries.length === 0) { const e = document.createElement('div'); e.style.cssText = 'color:var(--text-muted); font-size:0.84rem; grid-column:1/-1;'; e.textContent = '記録が増えると、終点コースごとの成績とTA優先度が表示されます。'; taGoalGrid.appendChild(e); return; }
+        entries.forEach(entry => {
+          const isTa = entry.skillCount > 0 || (entry.r5 && entry.r5.num >= 12);
+          const card = document.createElement('div'); card.className = `course-avg-card${isTa ? ' ta-warn' : ''}`;
+          const left = document.createElement('div'); left.style.minWidth = '0';
+          const nameEl = document.createElement('div'); nameEl.className = 'course-avg-name';
+          const cInfo = COURSE_MAP.get(entry.name); nameEl.textContent = `${cInfo ? cInfo.icon + ' ' : ''}${entry.name}`;
+          if (isTa) { const b = document.createElement('span'); b.className = 'ta-badge'; b.textContent = 'TA推奨'; nameEl.appendChild(b); }
+          const subEl = document.createElement('div'); subEl.className = 'course-avg-sub';
+          const parts = [`計${entry.total}戦 (周${entry.loopCount}/道${entry.routeCount})`];
+          if (entry.skillCount > 0) parts.push(`走力系${entry.skillCount}回`);
+          subEl.textContent = parts.join('・'); left.appendChild(nameEl); left.appendChild(subEl);
+          const valEl = document.createElement('div'); valEl.className = 'course-avg-val';
+          if (entry.r5) {
+            if (entry.r5.num >= 12) valEl.classList.add('low'); else if (entry.r5.num >= 8) valEl.classList.add('mid');
+            valEl.textContent = `直近 ${entry.r5.avg}位`;
+            if (entry.all) { const allSub = document.createElement('div'); allSub.style.cssText = 'font-size:0.64rem; color:var(--text-muted); font-weight:500;'; allSub.textContent = `全平均 ${entry.all.avg}位`; valEl.appendChild(allSub); }
+          } else { valEl.style.color = 'var(--text-muted)'; valEl.textContent = `${entry.total}戦`; }
+          card.appendChild(left); card.appendChild(valEl);
+          card.addEventListener('click', () => { populateRouteFilterSelects(); filterStartSelect.value = ''; filterGoalSelect.value = `${END_WITH_PREFIX}${entry.name}`; searchInput.value = ''; renderLogs(); logSearchSection.scrollIntoView({ behavior: 'smooth' }); });
+          taGoalGrid.appendChild(card);
+        });
+      }
+      function renderCourseRecentAvgPanel() {
+        const routeMap = {};
+        logs.forEach(l => {
+          if (!l.start) return;
+          const cleanGoal = l.goal && l.goal !== l.start ? l.goal : '';
+          const key = `${l.start}|||${cleanGoal}`;
+          if (!routeMap[key]) routeMap[key] = { start: l.start, goal: cleanGoal, label: formatRouteLabel(l.start, cleanGoal), items: [] };
+          routeMap[key].items.push(l);
+        });
+        const entries = Object.values(routeMap).map(g => ({ ...g, total: g.items.length, r5: calcRecent5Avg(g.items) })).filter(x => x.r5 !== null).sort((a, b) => Number(a.r5.avg) - Number(b.r5.avg));
+        courseRecentAvgGrid.innerHTML = '';
+        if (entries.length === 0) { const e = document.createElement('div'); e.style.cssText = 'color:var(--text-muted); font-size:0.84rem; grid-column:1/-1;'; e.textContent = '順位が記録されたレースが増えると、ここにコース／ルート別の直近5レース平均順位が表示されます。'; courseRecentAvgGrid.appendChild(e); return; }
+        entries.forEach(entry => {
+          const card = document.createElement('div'); card.className = 'course-avg-card';
+          const left = document.createElement('div'); left.style.minWidth = '0';
+          const nameEl = document.createElement('div'); nameEl.className = 'course-avg-name'; nameEl.textContent = entry.goal ? entry.label : `${entry.label} (周回)`;
+          const subEl = document.createElement('div'); subEl.className = 'course-avg-sub'; subEl.textContent = `直近${entry.r5.count}戦 (全${entry.total}戦)`;
+          left.appendChild(nameEl); left.appendChild(subEl);
+          const valEl = document.createElement('div'); valEl.className = 'course-avg-val'; valEl.textContent = `${entry.r5.avg}位`;
+          card.appendChild(left); card.appendChild(valEl);
+          card.addEventListener('click', () => { populateRouteFilterSelects(); filterStartSelect.value = entry.start; filterGoalSelect.value = entry.goal ? entry.goal : LOOP_FILTER_VALUE; searchInput.value = ''; renderLogs(); logSearchSection.scrollIntoView({ behavior: 'smooth' }); });
+          courseRecentAvgGrid.appendChild(card);
+        });
+      }
+      function populateRouteFilterSelects() {
+        const curS = filterStartSelect.value; const curG = filterGoalSelect.value;
+        const allNames = new Set(COURSES.map(c => c.name)); logs.forEach(l => { if (l.start) allNames.add(l.start); if (l.goal) allNames.add(l.goal); });
+        const sortedNames = [...allNames];
+        filterStartSelect.innerHTML = '<option value="">始点コース: すべて</option>';
+        filterGoalSelect.innerHTML = `<option value="">終点コース: すべて</option><option value="${LOOP_FILTER_VALUE}">周回のみ（終点なし）</option>`;
+        const endGroup = document.createElement('optgroup'); endGroup.label = '実質終点（周回＋全ルート）';
+        const routeGroup = document.createElement('optgroup'); routeGroup.label = '連絡ルートの終点のみ';
+        sortedNames.forEach(name => {
+          const optS = document.createElement('option'); optS.value = name; optS.textContent = `始点: ${name}`; filterStartSelect.appendChild(optS);
+          const optEnd = document.createElement('option'); optEnd.value = `${END_WITH_PREFIX}${name}`; optEnd.textContent = `終点まとめ: ${name}`; endGroup.appendChild(optEnd);
+          const optG = document.createElement('option'); optG.value = name; optG.textContent = `終点: ${name}`; routeGroup.appendChild(optG);
+        });
+        filterGoalSelect.appendChild(endGroup); filterGoalSelect.appendChild(routeGroup);
+        if (sortedNames.includes(curS)) filterStartSelect.value = curS;
+        const valid = new Set(['', LOOP_FILTER_VALUE, ...sortedNames, ...sortedNames.map(n => `${END_WITH_PREFIX}${n}`)]);
+        if (valid.has(curG)) filterGoalSelect.value = curG;
+      }
+      function formatGroupAsText(dateStr, items) {
+        const lines = [formatShortDate(dateStr)];
+        items.forEach(item => {
+          const parts = [formatRouteLabel(item.start, item.goal)];
+          if (item.rank) parts.push(`${item.rank}位`);
+          if (item.thunders && item.thunders.length > 0) parts.push(item.thunders.map(t => `${t}サンダー`).join('・'));
+          if (item.memo) parts.push(item.memo);
+          lines.push(parts.join('　'));
+        });
+        return lines.join('\n');
+      }
+      function renderLogs() {
+        const fs = filterStartSelect.value; const fg = filterGoalSelect.value; const q = searchInput.value.trim().toLowerCase(); const rf = rankFilter.value; const tf = thunderFilter.value;
+        const filtered = logs.filter(item => {
+          const itemGoal = item.goal && item.goal !== item.start ? item.goal : '';
+          if (fs && item.start !== fs) return false;
+          if (fg === LOOP_FILTER_VALUE) { if (itemGoal !== '') return false; }
+          else if (fg.startsWith(END_WITH_PREFIX)) { if (getEffectiveGoal(item) !== fg.slice(END_WITH_PREFIX.length)) return false; }
+          else if (fg) { if (itemGoal !== fg) return false; }
+          const hasT = item.thunders && item.thunders.length > 0;
+          if (tf === 'has-thunder' && !hasT) return false; if (tf === 'no-thunder' && hasT) return false;
+          if (rf === 'top6' && !(item.rank >= 1 && item.rank <= 6)) return false; if (rf === 'mid' && !(item.rank >= 7 && item.rank <= 15)) return false; if (rf === 'low' && !(item.rank >= 16 && item.rank <= 24)) return false;
+          if (!q) return true;
+          return `${item.start} ${itemGoal} ${item.rank ? item.rank + '位' : ''} ${(item.thunders || []).join(' ')} ${item.memo || ''}`.toLowerCase().includes(q);
+        });
+        const rankedAll = filtered.filter(x => typeof x.rank === 'number');
+        const avgAll = rankedAll.length > 0 ? ` / 平均 ${(rankedAll.reduce((s, x) => s + x.rank, 0) / rankedAll.length).toFixed(1)}位` : '';
+        totalCountLabel.textContent = `${filtered.length}件 / 全${logs.length}件${avgAll}`;
+        const labelParts = [];
+        if (fs || fg) labelParts.push(fg === LOOP_FILTER_VALUE ? `${fs || 'すべて'} (周回)` : fg.startsWith(END_WITH_PREFIX) ? `終点まとめ: ${fg.slice(END_WITH_PREFIX.length)}` : formatRouteLabel(fs || 'すべて', fg || 'すべて'));
+        if (q) labelParts.push(`「${searchInput.value.trim()}」`);
+        renderThunderRateBox(searchThunderStats, filtered, labelParts.length > 0 ? `検索結果（${labelParts.join(' / ')}）のサンダー出現割合` : '表示中ログのサンダー出現割合');
+        logContainer.innerHTML = '';
+        if (filtered.length === 0) { const e = document.createElement('div'); e.className = 'empty-state'; e.textContent = logs.length === 0 ? 'まだ記録がありません。' : '検索条件に一致する記録がありません。'; logContainer.appendChild(e); return; }
+        const sorted = [...filtered].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+        const grouped = new Map();
+        sorted.forEach(item => { if (!grouped.has(item.date)) grouped.set(item.date, []); grouped.get(item.date).push(item); });
+        grouped.forEach((items, dateStr) => {
+          const groupEl = document.createElement('div'); groupEl.className = 'date-group';
+          const headerEl = document.createElement('div'); headerEl.className = 'date-header';
+          const titleEl = document.createElement('div'); titleEl.className = 'date-title'; titleEl.textContent = `${formatShortDate(dateStr)} (${items.length}件)`;
+          const copyBtn = document.createElement('button'); copyBtn.type = 'button'; copyBtn.className = 'btn btn-sm'; copyBtn.textContent = 'この日をコピー';
+          copyBtn.addEventListener('click', () => navigator.clipboard.writeText(formatGroupAsText(dateStr, [...items].reverse())).then(() => showToast(`${formatShortDate(dateStr)}のメモをコピーしました`)));
+          headerEl.appendChild(titleEl); headerEl.appendChild(copyBtn); groupEl.appendChild(headerEl);
+          items.forEach(item => {
+            const row = document.createElement('div'); row.className = 'race-row';
+            const rankCell = document.createElement('div'); rankCell.className = 'rank-cell'; rankCell.appendChild(createRankBadge(item.rank));
+            const routeEl = document.createElement('div'); routeEl.className = 'route-pill';
+            if (item.goal && item.goal !== item.start) {
+              const s = document.createElement('span'); s.textContent = item.start; const sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = '→'; const g = document.createElement('span'); g.textContent = item.goal;
+              routeEl.appendChild(s); routeEl.appendChild(sep); routeEl.appendChild(g);
+            } else { routeEl.textContent = item.start; }
+            const tCell = document.createElement('div'); tCell.className = 'thunder-cell';
+            if (item.thunders && item.thunders.length > 0) item.thunders.forEach(t => { const b = document.createElement('span'); b.className = 'thunder-badge'; b.textContent = `${t}サンダー`; tCell.appendChild(b); });
+            else { const b = document.createElement('span'); b.className = 'thunder-badge none'; b.textContent = 'サンダーなし'; tCell.appendChild(b); }
+            const memoEl = document.createElement('div'); memoEl.className = 'memo-text'; memoEl.textContent = item.memo || '-';
+            const actionsEl = document.createElement('div'); actionsEl.className = 'row-actions';
+            const editBtn = document.createElement('button'); editBtn.type = 'button'; editBtn.className = 'btn btn-sm'; editBtn.textContent = '編集'; editBtn.addEventListener('click', () => startEdit(item));
+            const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'btn btn-sm btn-danger'; delBtn.textContent = '削除'; delBtn.addEventListener('click', () => { logs = logs.filter(l => l.id !== item.id); saveLogs(logs); updateAllPanels(); showToast('削除しました'); });
+            actionsEl.appendChild(editBtn); actionsEl.appendChild(delBtn);
+            row.appendChild(rankCell); row.appendChild(routeEl); row.appendChild(tCell); row.appendChild(memoEl); row.appendChild(actionsEl);
+            groupEl.appendChild(row);
+          });
+          logContainer.appendChild(groupEl);
+        });
+      }
+      function applyMapRouteToSearch(scrollToResults) {
+        const { start, goal } = getActiveRoute();
+        if (!start) { showToast('先にマップで始点コースを選択してください'); return; }
+        populateRouteFilterSelects(); filterStartSelect.value = start; filterGoalSelect.value = goal ? goal : LOOP_FILTER_VALUE; searchInput.value = ''; renderLogs();
+        if (scrollToResults) logSearchSection.scrollIntoView({ behavior: 'smooth' });
+        showToast(`「${goal ? formatRouteLabel(start, goal) : start + ' (周回)'}」で検索しました`);
+      }
+      function startEdit(item) {
+        editIdInput.value = item.id; dateInput.value = item.date; memoInput.value = item.memo || '';
+        selectedThunders = [...(item.thunders || [])]; selectedRank = typeof item.rank === 'number' ? item.rank : null;
+        if (COURSES.some(c => c.name === item.start) && (!item.goal || COURSES.some(c => c.name === item.goal))) {
+          startCourse = item.start; goalCourse = item.goal || ''; customStartInput.value = ''; customGoalInput.value = '';
+        } else { startCourse = ''; goalCourse = ''; customStartInput.value = item.start; customGoalInput.value = item.goal || ''; }
+        submitBtn.textContent = '更新する'; cancelEditBtn.style.display = 'inline-flex'; updateAllPanels(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function resetForm() { editIdInput.value = ''; memoInput.value = ''; selectedThunders = []; selectedRank = null; submitBtn.textContent = '記録を追加'; cancelEditBtn.style.display = 'none'; updateAllPanels(); }
+      function updateAllPanels() {
+        renderRouteBanner(); renderWorldMap(); renderThunderGrid(); renderSelectedThunderBar(); renderRankGrid(); renderPreviewPanel(); renderTAGoalPanel(); renderCourseRecentAvgPanel(); populateRouteFilterSelects(); renderLogs();
+      }
+
+      catTabsEl.addEventListener('click', (e) => { const t = e.target.closest('.cat-tab'); if (!t) return; currentCat = t.dataset.cat; catTabsEl.querySelectorAll('.cat-tab').forEach(x => x.classList.toggle('active', x === t)); renderWorldMap(); });
+      courseSearchInput.addEventListener('input', renderWorldMap);
+      customStartInput.addEventListener('input', () => { renderRouteBanner(); renderPreviewPanel(); renderThunderGrid(); });
+      customGoalInput.addEventListener('input', () => { renderRouteBanner(); renderPreviewPanel(); renderThunderGrid(); });
+      document.getElementById('searchBySelectedRouteBtn').addEventListener('click', () => applyMapRouteToSearch(true));
+      document.getElementById('applyMapFilterBtn').addEventListener('click', () => applyMapRouteToSearch(false));
+      document.getElementById('clearAllFiltersBtn').addEventListener('click', () => { filterStartSelect.value = ''; filterGoalSelect.value = ''; searchInput.value = ''; rankFilter.value = 'all'; thunderFilter.value = 'all'; renderLogs(); });
+      document.getElementById('swapRouteBtn').addEventListener('click', () => {
+        if (customStartInput.value || customGoalInput.value) { const t = customStartInput.value; customStartInput.value = customGoalInput.value; customGoalInput.value = t; }
+        else if (startCourse || goalCourse) { const t = startCourse; startCourse = goalCourse || startCourse; goalCourse = t === startCourse ? '' : t; }
+        updateAllPanels();
+      });
+      document.getElementById('clearRouteBtn').addEventListener('click', () => { startCourse = ''; goalCourse = ''; customStartInput.value = ''; customGoalInput.value = ''; clickPhase = 'start'; updateAllPanels(); });
+      timingGroup.addEventListener('click', (e) => { const b = e.target.closest('.timing-btn'); if (!b) return; currentModifier = b.dataset.mod; timingGroup.querySelectorAll('.timing-btn').forEach(x => x.classList.toggle('active', x === b)); renderThunderGrid(); });
+      document.getElementById('clearThunderBtn').addEventListener('click', () => { selectedThunders = []; renderThunderGrid(); renderSelectedThunderBar(); });
+      document.getElementById('clearRankBtn').addEventListener('click', () => { selectedRank = null; renderRankGrid(); });
+      document.getElementById('memoChips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; const cur = memoInput.value.trim(); memoInput.value = cur ? `${cur} ${c.dataset.memo}` : c.dataset.memo; memoInput.focus(); });
+      raceForm.addEventListener('submit', (e) => {
+        e.preventDefault(); const { start, goal } = getActiveRoute();
+        if (!start) { showToast('始点コースを選択または入力してください'); return; }
+        const date = dateInput.value || getTodayString(); const memo = memoInput.value.trim(); const thunders = [...selectedThunders]; const rank = selectedRank;
+        const editId = editIdInput.value;
+        if (editId) { logs = logs.map(l => l.id === editId ? { ...l, date, start, goal, rank, thunders, memo } : l); showToast('記録を更新しました'); }
+        else { logs.push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, date, start, goal, rank, thunders, memo, createdAt: Date.now() }); showToast('記録を追加しました'); }
+        saveLogs(logs); resetForm();
+      });
+      cancelEditBtn.addEventListener('click', resetForm);
+      previewMatchMode.addEventListener('change', () => { renderThunderGrid(); renderPreviewPanel(); });
+      taSortSelect.addEventListener('change', renderTAGoalPanel);
+      filterStartSelect.addEventListener('change', renderLogs); filterGoalSelect.addEventListener('change', renderLogs);
+      searchInput.addEventListener('input', renderLogs); rankFilter.addEventListener('change', renderLogs); thunderFilter.addEventListener('change', renderLogs);
+      document.getElementById('copyAllBtn').addEventListener('click', () => {
+        if (logs.length === 0) { showToast('コピーする記録がありません'); return; }
+        const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date) || a.createdAt - b.createdAt);
+        const grouped = new Map(); sorted.forEach(item => { if (!grouped.has(item.date)) grouped.set(item.date, []); grouped.get(item.date).push(item); });
+        const blocks = []; grouped.forEach((items, d) => blocks.push(formatGroupAsText(d, items)));
+        navigator.clipboard.writeText(blocks.join('\n\n')).then(() => showToast('全件をテキスト形式でコピーしました'));
+      });
+      document.getElementById('loadSampleBtn').addEventListener('click', () => {
+        const today = getTodayString(); const t = Date.now();
+        logs = [...logs,
+          { id: `s1_${t}`, date: today, start: 'ソルティータウン2', goal: '', rank: 14, thunders: [], memo: '走力不足', createdAt: t + 1 },
+          { id: `s2_${t}`, date: today, start: 'プクプクフォールズ', goal: '', rank: 11, thunders: [], memo: '走力不足', createdAt: t + 2 },
+          { id: `s3_${t}`, date: today, start: 'おばけシネマ', goal: '', rank: 8, thunders: ['3-2'], memo: 'ラスアイシングルとげで負け', createdAt: t + 3 },
+          { id: `s4_${t}`, date: today, start: 'おばけシネマ', goal: 'どんぐりツリーハウス', rank: 5, thunders: ['3-3前'], memo: 'バナナ見えなくて負け', createdAt: t + 4 }
+        ];
+        saveLogs(logs); updateAllPanels(); showToast('サンプルデータを追加しました');
+      });
+
+      // ========================
+      // 2. テクニック練習ロジック
+      // ========================
+      const techTotalPctEl = document.getElementById('techTotalPct');
+      const techTotalCountEl = document.getElementById('techTotalCount');
+      const diffProgGridEl = document.getElementById('diffProgGrid');
+      const techCourseMapEl = document.getElementById('techCourseMap');
+      const techListTitleEl = document.getElementById('techListTitle');
+      const techCourseProgLabelEl = document.getElementById('techCourseProgLabel');
+      const techDiffFilterEl = document.getElementById('techDiffFilter');
+      const techStatusFilterEl = document.getElementById('techStatusFilter');
+      const techListEl = document.getElementById('techList');
+      const techDetailTitleEl = document.getElementById('techDetailTitle');
+      const techYoutubeDirectLink = document.getElementById('techYoutubeDirectLink');
+      const ytIframe = document.getElementById('ytIframe');
+      const techTimeInput = document.getElementById('techTimeInput');
+      const saveTechTimeBtn = document.getElementById('saveTechTimeBtn');
+      const detailDoneCheckbox = document.getElementById('detailDoneCheckbox');
+      const techDescText = document.getElementById('techDescText');
+      const techTipsText = document.getElementById('techTipsText');
+      const chapterImportBox = document.getElementById('chapterImportBox');
+      const chapterPasteArea = document.getElementById('chapterPasteArea');
+
+      function loadJsonObj(key) {
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : {}; } catch { return {}; }
+      }
+      let techDoneMap = loadJsonObj(TECH_PROGRESS_KEY);
+      let techTimeMap = loadJsonObj(TECH_TIMES_KEY);
+      let selectedTechCourseFilter = 'ALL';
+      let activeTechId = 1;
+
+      function parseTimeToSec(str) {
+        const s = String(str || '').trim();
+        if (!s) return 0;
+        if (s.includes(':')) {
+          const parts = s.split(':').map(n => parseInt(n, 10) || 0);
+          if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+          if (parts.length === 2) return parts[0] * 60 + parts[1];
+        }
+        return Math.max(0, parseInt(s, 10) || 0);
+      }
+
+      function formatSec(sec) {
+        if (!sec || sec <= 0) return '';
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function renderStars(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
+
+      function renderTechDashboard() {
+        const total = TECHNIQUES.length;
+        const doneCount = TECHNIQUES.filter(t => Boolean(techDoneMap[t.id])).length;
+        techTotalPctEl.textContent = `${((doneCount / total) * 100).toFixed(1)}%`;
+        techTotalCountEl.textContent = `${doneCount} / ${total} 習得`;
+
+        diffProgGridEl.innerHTML = '';
+        for (let d = 1; d <= 5; d++) {
+          const group = TECHNIQUES.filter(t => t.diff === d);
+          const done = group.filter(t => Boolean(techDoneMap[t.id])).length;
+          const dPct = group.length > 0 ? Math.round((done / group.length) * 100) : 0;
+          const item = document.createElement('div'); item.className = 'diff-prog-item';
+          const top = document.createElement('div'); top.className = 'diff-prog-top';
+          const stars = document.createElement('span'); stars.className = 'stars'; stars.textContent = renderStars(d);
+          const cnt = document.createElement('span'); cnt.textContent = `${done}/${group.length} (${dPct}%)`;
+          top.appendChild(stars); top.appendChild(cnt);
+          const barBg = document.createElement('div'); barBg.className = 'rate-bar-bg';
+          const barFill = document.createElement('div'); barFill.className = 'rate-bar-fill';
+          barFill.style.background = 'var(--top-rank)'; barFill.style.width = `${dPct}%`;
+          barBg.appendChild(barFill); item.appendChild(top); item.appendChild(barBg);
+          diffProgGridEl.appendChild(item);
+        }
+      }
+
+      function renderTechCourseMap() {
+        techCourseMapEl.innerHTML = '';
+        COURSES.filter(c => c.cat === 'world').forEach(c => {
+          const cTechs = TECHNIQUES.filter(t => t.course === c.name);
+          const done = cTechs.filter(t => Boolean(techDoneMap[t.id])).length;
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'course-node';
+          if (selectedTechCourseFilter === c.name) btn.classList.add('is-start');
+          if (cTechs.length === 0) btn.classList.add('dimmed');
+          const thumb = document.createElement('div'); thumb.className = 'node-thumb'; thumb.style.background = c.bg; thumb.textContent = c.icon;
+          btn.appendChild(thumb);
+          const body = document.createElement('div'); body.className = 'node-body';
+          const nameEl = document.createElement('span'); nameEl.className = 'node-name'; nameEl.textContent = c.name; body.appendChild(nameEl);
+          const meta = document.createElement('span'); meta.className = 'node-meta'; meta.textContent = cTechs.length > 0 ? `${done}/${cTechs.length} 習得` : '該当なし'; body.appendChild(meta);
+          if (cTechs.length > 0) {
+            const pBar = document.createElement('div'); pBar.className = 'node-prog-bar';
+            const pFill = document.createElement('div'); pFill.className = 'node-prog-fill'; pFill.style.width = `${Math.round((done / cTechs.length) * 100)}%`;
+            pBar.appendChild(pFill); body.appendChild(pBar);
+          }
+          btn.appendChild(body);
+          btn.addEventListener('click', () => { selectedTechCourseFilter = c.name; renderTechCourseMap(); renderTechList(); });
+          techCourseMapEl.appendChild(btn);
+        });
+      }
+
+      function renderTechList() {
+        const dFilter = techDiffFilterEl.value; const sFilter = techStatusFilterEl.value;
+        const baseList = TECHNIQUES.filter(t => {
+          if (selectedTechCourseFilter === 'ALL') return true;
+          if (selectedTechCourseFilter === 'COMMON') return t.course === '全コース共通';
+          if (selectedTechCourseFilter === 'ROUTE') return t.course.startsWith('道中:');
+          return t.course === selectedTechCourseFilter;
+        });
+        const baseDone = baseList.filter(t => Boolean(techDoneMap[t.id])).length;
+        const labelName = selectedTechCourseFilter === 'ALL' ? '全コース' : selectedTechCourseFilter === 'COMMON' ? '全コース共通' : selectedTechCourseFilter === 'ROUTE' ? '道中ルート' : selectedTechCourseFilter;
+        techListTitleEl.textContent = `2. テクニック一覧: ${labelName}`;
+        techCourseProgLabelEl.textContent = `進捗: ${baseDone} / ${baseList.length} (${baseList.length ? Math.round((baseDone / baseList.length) * 100) : 0}%)`;
+
+        const filtered = baseList.filter(t => {
+          if (dFilter !== 'all' && t.diff !== Number(dFilter)) return false;
+          const isDone = Boolean(techDoneMap[t.id]);
+          if (sFilter === 'done' && !isDone) return false;
+          if (sFilter === 'todo' && isDone) return false;
+          return true;
+        });
+
+        techListEl.innerHTML = '';
+        if (filtered.length === 0) { const e = document.createElement('div'); e.className = 'empty-state'; e.textContent = '条件に一致するテクニックがありません。'; techListEl.appendChild(e); return; }
+        filtered.forEach(t => {
+          const isDone = Boolean(techDoneMap[t.id]);
+          const row = document.createElement('div'); row.className = `tech-item${activeTechId === t.id ? ' active' : ''}${isDone ? ' done' : ''}`;
+          const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'tech-checkbox'; cb.checked = isDone;
+          cb.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (cb.checked) techDoneMap[t.id] = true; else delete techDoneMap[t.id];
+            localStorage.setItem(TECH_PROGRESS_KEY, JSON.stringify(techDoneMap));
+            renderTechDashboard(); renderTechCourseMap(); renderTechList();
+            if (activeTechId === t.id) detailDoneCheckbox.checked = cb.checked;
+          });
+          const info = document.createElement('div'); info.className = 'tech-info';
+          const titleRow = document.createElement('div'); titleRow.className = 'tech-title-row';
+          const numSpan = document.createElement('span'); numSpan.className = 'tech-num'; numSpan.textContent = `【${t.id}】`;
+          const titleSpan = document.createElement('span'); titleSpan.textContent = t.title;
+          titleRow.appendChild(numSpan); titleRow.appendChild(titleSpan);
+          const subRow = document.createElement('div'); subRow.style.cssText = 'display:flex; align-items:center; gap:8px; margin-top:2px; font-size:0.74rem;';
+          const starSpan = document.createElement('span'); starSpan.className = 'stars'; starSpan.textContent = renderStars(t.diff);
+          const courseTag = document.createElement('span'); courseTag.className = 'tech-course-tag'; courseTag.textContent = t.course;
+          subRow.appendChild(starSpan); subRow.appendChild(courseTag);
+          if (techTimeMap[t.id]) { const timeTag = document.createElement('span'); timeTag.style.color = 'var(--start)'; timeTag.textContent = `⏱ ${formatSec(techTimeMap[t.id])}`; subRow.appendChild(timeTag); }
+          info.appendChild(titleRow); info.appendChild(subRow); row.appendChild(cb); row.appendChild(info);
+          row.addEventListener('click', () => selectTechnique(t.id, true));
+          techListEl.appendChild(row);
+        });
+      }
+
+      function selectTechnique(id, autoPlay) {
+        const tech = TECHNIQUES.find(t => t.id === id);
+        if (!tech) return;
+        activeTechId = id;
+        techDetailTitleEl.textContent = `3. 【${tech.id}】${tech.title} (${renderStars(tech.diff)})`;
+        techDescText.textContent = tech.desc;
+        techTipsText.textContent = tech.tips;
+        detailDoneCheckbox.checked = Boolean(techDoneMap[tech.id]);
+
+        const savedSec = techTimeMap[tech.id] || 0;
+        techTimeInput.value = savedSec > 0 ? formatSec(savedSec) : '';
+
+        const startParam = savedSec > 0 ? `&start=${savedSec}` : '';
+        const autoplayParam = autoPlay ? '&autoplay=1' : '';
+        ytIframe.src = `https://www.youtube.com/embed/${tech.vid}?rel=0${startParam}${autoplayParam}`;
+        techYoutubeDirectLink.href = `https://www.youtube.com/watch?v=${tech.vid}${savedSec > 0 ? '&t=' + savedSec + 's' : ''}`;
+        renderTechList();
+      }
+
+      document.getElementById('openPopupVideoBtn').addEventListener('click', () => {
+        const tech = TECHNIQUES.find(t => t.id === activeTechId);
+        if (!tech) return;
+        const savedSec = techTimeMap[tech.id] || 0;
+        const url = `https://www.youtube.com/watch?v=${tech.vid}${savedSec > 0 ? '&t=' + savedSec + 's' : ''}`;
+        window.open(url, 'mkw_yt_popup', 'width=854,height=520,menubar=no,toolbar=no,location=no');
+      });
+
+      saveTechTimeBtn.addEventListener('click', () => {
+        const sec = parseTimeToSec(techTimeInput.value);
+        if (sec > 0) techTimeMap[activeTechId] = sec; else delete techTimeMap[activeTechId];
+        localStorage.setItem(TECH_TIMES_KEY, JSON.stringify(techTimeMap));
+        selectTechnique(activeTechId, true);
+        showToast(`【${activeTechId}】の開始位置を ${formatSec(sec) || '0:00'} に保存しました`);
+      });
+
+      document.getElementById('toggleChapterImportBtn').addEventListener('click', () => {
+        chapterImportBox.style.display = chapterImportBox.style.display === 'flex' ? 'none' : 'flex';
+      });
+      document.getElementById('closeChapterImportBtn').addEventListener('click', () => {
+        chapterImportBox.style.display = 'none';
+      });
+
+      document.getElementById('runChapterImportBtn').addEventListener('click', () => {
+        const text = chapterPasteArea.value;
+        const lines = text.split(/\r?\n/);
+        let matched = 0;
+        lines.forEach(line => {
+          const timeMatch = line.match(/(\d{1,2}:)?\d{1,2}:\d{2}/);
+          if (!timeMatch) return;
+          const sec = parseTimeToSec(timeMatch[0]);
+          const rest = line.replace(timeMatch[0], '');
+          // 【12】や (12) や 行頭の数字 12 などを抽出
+          const numMatch = rest.match(/【\s*(\d{1,3})\s*】|\(\s*(\d{1,3})\s*\)|^\s*[-・]?\s*(\d{1,3})\b/);
+          if (!numMatch) return;
+          const id = parseInt(numMatch[1] || numMatch[2] || numMatch[3], 10);
+          if (id >= 1 && id <= 135) {
+            techTimeMap[id] = sec;
+            matched++;
+          }
+        });
+        if (matched > 0) {
+          localStorage.setItem(TECH_TIMES_KEY, JSON.stringify(techTimeMap));
+          selectTechnique(activeTechId, false);
+          chapterImportBox.style.display = 'none';
+          showToast(`${matched}件のテクニックに開始秒数を一括反映しました！`);
+        } else {
+          showToast('番号と時刻(例: 1:23 【1】)が見つかりませんでした');
+        }
+      });
+
+      detailDoneCheckbox.addEventListener('change', () => {
+        if (detailDoneCheckbox.checked) techDoneMap[activeTechId] = true; else delete techDoneMap[activeTechId];
+        localStorage.setItem(TECH_PROGRESS_KEY, JSON.stringify(techDoneMap));
+        renderTechDashboard(); renderTechCourseMap(); renderTechList();
+      });
+
+      document.getElementById('techShowAllBtn').addEventListener('click', () => { selectedTechCourseFilter = 'ALL'; renderTechCourseMap(); renderTechList(); });
+      document.getElementById('techShowCommonBtn').addEventListener('click', () => { selectedTechCourseFilter = 'COMMON'; renderTechCourseMap(); renderTechList(); });
+      document.getElementById('techShowRouteBtn').addEventListener('click', () => { selectedTechCourseFilter = 'ROUTE'; renderTechCourseMap(); renderTechList(); });
+      techDiffFilterEl.addEventListener('change', renderTechList);
+      techStatusFilterEl.addEventListener('change', renderTechList);
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const payload = { logs, techDoneMap, techTimeMap };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `mkw_all_backup_${getTodayString()}.json`; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('importInput').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const rawLogs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.logs) ? parsed.logs : []);
+            const existingIds = new Set(logs.map(x => x.id));
+            let added = 0;
+            rawLogs.forEach(raw => { const norm = normalizeItem(raw); if (norm && !existingIds.has(norm.id)) { logs.push(norm); existingIds.add(norm.id); added++; } });
+            if (parsed && !Array.isArray(parsed)) {
+              if (parsed.techDoneMap) techDoneMap = { ...techDoneMap, ...parsed.techDoneMap };
+              if (parsed.techTimeMap) techTimeMap = { ...techTimeMap, ...parsed.techTimeMap };
+              localStorage.setItem(TECH_PROGRESS_KEY, JSON.stringify(techDoneMap));
+              localStorage.setItem(TECH_TIMES_KEY, JSON.stringify(techTimeMap));
+            }
+            saveLogs(logs); updateAllPanels(); renderTechDashboard(); renderTechCourseMap(); renderTechList();
+            showToast(`戦績 ${added}件とテクニック進捗を統合しました`);
+          } catch { showToast('JSONファイルの形式が正しくありません'); }
+        };
+        reader.readAsText(file); e.target.value = '';
+      });
+
+      updateAllPanels();
+      renderTechDashboard();
+      renderTechCourseMap();
+      selectTechnique(1, false);
+    })();
+  </script>
+</body>
+</html>
