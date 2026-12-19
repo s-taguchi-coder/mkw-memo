@@ -113,7 +113,7 @@
       padding: 0; overflow: hidden; text-align: center; cursor: pointer; transition: all 0.12s; display: flex; flex-direction: column; user-select: none;
     }
     .course-node:hover { border-color: var(--text-muted); transform: translateY(-2px); }
-    .course-node.dimmed { opacity: 0.2; }
+    .course-node.dimmed { opacity: 0.25; }
     .course-node.is-start { border-color: var(--start); box-shadow: 0 0 10px rgba(56, 189, 248, 0.35); }
     .course-node.is-goal { border-color: var(--goal); box-shadow: 0 0 10px rgba(251, 113, 133, 0.35); }
     .course-node.is-both { border-color: var(--both); box-shadow: 0 0 10px rgba(167, 139, 250, 0.38); }
@@ -127,6 +127,10 @@
       padding: 0 4px; border-radius: 3px; background: rgba(11, 17, 32, 0.72); color: var(--thunder);
     }
     .node-thumb-ver.sfc { color: var(--start); }
+    .node-thumb-time {
+      position: absolute; bottom: 2px; right: 4px; font-size: 0.58rem; font-weight: 800;
+      padding: 0 4px; border-radius: 3px; background: rgba(11, 17, 32, 0.8); color: var(--start);
+    }
     .node-body { padding: 5px 4px 6px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
     .node-name { font-size: 0.7rem; font-weight: 700; line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; }
     .node-badge {
@@ -271,10 +275,6 @@
     .time-set-row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px;
       background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 0.8rem;
-    }
-
-    .chapter-import-box {
-      margin-top: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: none; flex-direction: column; gap: 8px;
     }
 
     .toast {
@@ -472,11 +472,8 @@
     <div id="techTab" class="tab-pane">
       <section class="card">
         <div class="section-title">
-          <span>習得進捗ダッシュボード（note: くさあん「絶対に練習すべきテクニック135選」全文収録）</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" id="toggleChapterImportBtn">⏱ YouTubeチャプター一括設定</button>
-            <a href="https://note.com/kusaannanora/n/nc8aa34e1dc23" target="_blank" rel="noopener noreferrer" class="btn btn-sm">元note記事 ↗</a>
-          </div>
+          <span>習得進捗ダッシュボード（全135選 ＋ タイムテーブル連動）</span>
+          <a href="https://note.com/kusaannanora/n/nc8aa34e1dc23" target="_blank" rel="noopener noreferrer" class="btn btn-sm">元note記事 ↗</a>
         </div>
         <div class="progress-dashboard">
           <div class="total-prog-card">
@@ -486,30 +483,18 @@
           </div>
           <div class="diff-prog-grid" id="diffProgGrid"></div>
         </div>
-
-        <div class="chapter-import-box" id="chapterImportBox">
-          <div style="font-size:0.8rem; color:var(--text);">
-            <strong>YouTube概要欄のチャプターを丸ごと貼り付けて一括秒数設定:</strong>
-            （例: <code>0:59 【1】...</code> や <code>12:34 (25) ...</code> などの行を自動読み取りして全135個の開始秒数に保存します）
-          </div>
-          <textarea id="chapterPasteArea" rows="5" placeholder="YouTube動画の概要欄にあるタイムスタンプ一覧をそのまま貼り付けてください..."></textarea>
-          <div style="display:flex; justify-content:flex-end; gap:6px;">
-            <button type="button" class="btn btn-sm" id="closeChapterImportBtn">閉じる</button>
-            <button type="button" class="btn btn-sm btn-primary" id="runChapterImportBtn">チャプター秒数を一括反映</button>
-          </div>
-        </div>
       </section>
 
       <section class="card">
         <div class="section-title">
-          <span>1. コースを選択（サムネクリックでテクニック一覧を表示）</span>
+          <span>1. コース／区間を選択（クリックでタイムテーブルの該当箇所から即再生）</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" id="techShowAllBtn">全コース (135)</button>
-            <button type="button" class="btn btn-sm" id="techShowCommonBtn">全コース共通</button>
-            <button type="button" class="btn btn-sm" id="techShowRouteBtn">道中ルート (121〜135)</button>
+            <button type="button" class="btn btn-sm" id="techShowAllBtn">すべて表示 (135)</button>
+            <button type="button" class="btn btn-sm" id="techShowCourseTabBtn">通常コース (30)</button>
+            <button type="button" class="btn btn-sm" id="techShowRouteTabBtn">道中区間 (9)</button>
           </div>
         </div>
-        <div class="world-map" id="techCourseMap" style="max-height: 290px;"></div>
+        <div class="world-map" id="techCourseMap" style="max-height: 310px;"></div>
       </section>
 
       <div class="tech-workspace">
@@ -539,14 +524,15 @@
         <section class="card" id="techPlayerCard">
           <div class="section-title">
             <span id="techDetailTitle">3. 動画 ＆ コツ解説</span>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="playCourseChapterBtn" style="display:none;">▶ 本編22:21〜再生</button>
               <button type="button" class="btn btn-sm btn-primary" id="openPopupVideoBtn">▶ 専用小窓で再生</button>
               <a id="techYoutubeDirectLink" href="https://www.youtube.com/watch?v=oLPU-P7sB4Q" target="_blank" rel="noopener noreferrer" class="btn btn-sm">YouTubeタブ ↗</a>
             </div>
           </div>
 
           <div class="file-protocol-notice" id="fileProtocolNotice">
-            <div><strong>ローカルHTML（file://）で開かれています:</strong> YouTubeの仕様上、ローカルファイルでは埋め込み動画が「動画プレーヤーの設定エラー」になります。下の解説どおり <strong>Netlify Drop 等でWeb公開（https://）</strong> するとこの画面内でエラーなく直接再生できます！（ローカルのまま試す場合は「▶ 専用小窓で再生」をお使いください）</div>
+            <div><strong>ローカルHTML（file://）で開かれています:</strong> GitHub Pages / Netlify 等にアップロードして開くと、この枠内で各コースの開始位置からエラーなく直接再生できます（ローカル時は「▶ 専用小窓で再生」をお使いください）。</div>
           </div>
 
           <div class="video-box" id="videoContainer">
@@ -560,9 +546,10 @@
           </div>
 
           <div class="time-set-row">
-            <span>開始時間 (分:秒 または 秒):</span>
-            <input type="text" id="techTimeInput" placeholder="例: 2:05 または 125" style="width:130px; padding:4px 8px;" />
+            <span>開始位置 (分:秒 / 秒):</span>
+            <input type="text" id="techTimeInput" placeholder="例: 3:00" style="width:105px; padding:4px 8px;" />
             <button type="button" class="btn btn-sm btn-primary" id="saveTechTimeBtn">この位置で再生＆保存</button>
+            <button type="button" class="btn btn-sm" id="resetTechTimeBtn">初期値に戻す</button>
             <label style="display:flex; align-items:center; gap:5px; margin-left:auto; cursor:pointer; font-weight:700;">
               <input type="checkbox" id="detailDoneCheckbox" class="tech-checkbox" />
               習得済みにする
@@ -570,13 +557,9 @@
           </div>
 
           <div class="tips-box">
-            <div class="tips-label">
-              <span>テクニック解説（note原文）</span>
-            </div>
+            <div class="tips-label"><span>テクニック解説（note原文）</span></div>
             <div id="techDescText" style="margin-bottom:12px;">左の一覧からテクニックを選択してください。</div>
-            <div class="tips-label">
-              <span>コツなど :</span>
-            </div>
+            <div class="tips-label"><span>コツなど :</span></div>
             <div id="techTipsText">-</div>
           </div>
         </section>
@@ -647,7 +630,52 @@
         { name: 'SFC ノコノコビーチ1', cat: 'sfc', alias: 'SFCノコビ1', icon: '🌴', bg: 'linear-gradient(135deg, #0284c7, #fde047)' }
       ];
 
-      // note原文そのまま収録（[id, course, diff, title, desc, tips, vid?]）
+      // タイムテーブル通りのサムネイル＋再生秒数順（はじめに/チュートリアル〜全コース〜道中9区間）
+      const TECH_SECTIONS = [
+        { key: 'INTRO', label: 'はじめに', sub: '00:00', sec: 0, icon: '🎬', bg: 'linear-gradient(135deg, #1e293b, #334155)', kind: 'special' },
+        { key: '全コース共通', label: 'チュートリアル(共通)', sub: '00:59', sec: 59, icon: '📘', bg: 'linear-gradient(135deg, #0f172a, #0369a1)', kind: 'special' },
+        { key: 'マリオブラザーズサーキット', label: 'マリオブラザーズサーキット', sec: 103, kind: 'course' },
+        { key: 'トロフィーシティ', label: 'トロフィーシティ', sec: 180, kind: 'course' },
+        { key: 'シュポポコースター', label: 'シュポポコースター', sec: 326, kind: 'course' },
+        { key: 'DKうちゅうセンター', label: 'DKうちゅうセンター', sec: 383, kind: 'course' },
+        { key: 'サンサンさばく', label: 'サンサンさばく', sec: 440, kind: 'course' },
+        { key: 'ヘイホーカーニバル', label: 'ヘイホーカーニバル', sec: 486, kind: 'course' },
+        { key: 'ワリオスタジアム', label: 'ワリオスタジアム', sec: 553, kind: 'course' },
+        { key: 'キラーシップ', label: 'キラーシップ', sec: 604, kind: 'course' },
+        { key: 'DKスノーマウンテン', label: 'DKスノーマウンテン', sec: 653, kind: 'course' },
+        { key: 'ロゼッタてんもんだい', label: 'ロゼッタてんもんだい', sec: 697, kind: 'course' },
+        { key: 'アイスビルディング', label: 'アイスビルディング', sec: 737, kind: 'course' },
+        { key: 'ワリオシップ', label: 'ワリオシップ', sec: 791, kind: 'course' },
+        { key: 'リバーサイドサファリ', label: 'リバーサイドサファリ', sec: 834, kind: 'course' },
+        { key: 'ピーチスタジアム', label: 'ピーチスタジアム', sec: 874, kind: 'course' },
+        { key: 'ピーチビーチ', label: 'ピーチビーチ', sec: 897, kind: 'course' },
+        { key: 'ソルティータウン', label: 'ソルティータウン', sec: 930, kind: 'course' },
+        { key: 'ディノディノジャングル', label: 'ディノディノジャングル', sec: 999, kind: 'course' },
+        { key: 'ハテナしんでん', label: 'ハテナしんでん', sec: 1042, kind: 'course' },
+        { key: 'プクプクフォールズ', label: 'プクプクフォールズ', sec: 1102, kind: 'course' },
+        { key: 'ショーニューロード', label: 'ショーニューロード', sec: 1143, kind: 'course' },
+        { key: 'おばけシネマ', label: 'おばけシネマ', sec: 1166, kind: 'course' },
+        { key: 'ホネホネツイスター', label: 'ホネホネツイスター', sec: 1193, kind: 'course' },
+        { key: 'モーモーカントリー', label: 'モーモーカントリー', sec: 1244, kind: 'course' },
+        { key: 'チョコマウンテン', label: 'チョコマウンテン', sec: 1268, kind: 'course' },
+        { key: 'キノピオファクトリー', label: 'キノピオファクトリー', sec: 1292, kind: 'course' },
+        { key: 'クッパキャッスル', label: 'クッパキャッスル', sec: 1341, kind: 'course' },
+        { key: 'どんぐりツリーハウス', label: 'どんぐりツリーハウス', sec: 1379, kind: 'course' },
+        { key: 'マリオサーキット', label: 'マリオサーキット', sec: 1433, kind: 'course' },
+        { key: 'レインボーロード', label: 'レインボーロード', sec: 1455, kind: 'course' },
+        { key: '道中: サンサン→マリブラ', label: 'マリブラ（逆走）', sec: 1516, icon: '🏎️', bg: 'linear-gradient(135deg, #78350f, #991b1b)', kind: 'route' },
+        { key: '道中: ノコビ→トロフィー', label: 'トロフィー（クリボー）', sec: 1538, icon: '🏆', bg: 'linear-gradient(135deg, #0284c7, #1e3a8a)', kind: 'route' },
+        { key: '道中: ピチスタ→トロフィー', label: 'トロフィー（水）', sec: 1576, icon: '💧', bg: 'linear-gradient(135deg, #831843, #1e3a8a)', kind: 'route' },
+        { key: '道中: マリブラ→サンサン', label: 'サンサンさばく（逆走）', sec: 1611, icon: '☀️', bg: 'linear-gradient(135deg, #991b1b, #f59e0b)', kind: 'route' },
+        { key: '道中: ワリスタ→ヘイカニ', label: 'ヘイカニ（宮殿）', sec: 1625, icon: '🎭', bg: 'linear-gradient(135deg, #eab308, #701a75)', kind: 'route' },
+        { key: '道中: クッパ城→ワリスタ', label: 'ワリスタ（逆走）', sec: 1649, icon: '⚡', bg: 'linear-gradient(135deg, #b91c1c, #422006)', kind: 'route' },
+        { key: '道中: ソルティー→スノー', label: 'DKスノー（逆走）', sec: 1663, icon: '🏔️', bg: 'linear-gradient(135deg, #1d4ed8, #0c4a6e)', kind: 'route' },
+        { key: '道中: ワリシ→ソルティー', label: 'ソルティー（中央入り）', sec: 1702, icon: '⛵', bg: 'linear-gradient(135deg, #3b0764, #1d4ed8)', kind: 'route' },
+        { key: '道中: ホネホネ→マリサ', label: 'マリサ（2周目）', sec: 1718, icon: '🏁', bg: 'linear-gradient(135deg, #7c2d12, #7f1d1d)', kind: 'route' }
+      ];
+
+      const COURSE_CHAPTER_SEC = Object.fromEntries(TECH_SECTIONS.map(s => [s.key, s.sec]));
+
       const TECH_RAW = [
         [1,"全コース共通",2,"加速中＆平坦/上り坂CJ","CJは溜めている間の減速状態のせいで基本的に遅くなります。例外として「溜めている最中と解放時に加速状態」かつ「CJ解放時に地形が平坦あるいは上り坂」の場合に速くなります。\n周回コースでは動画内で紹介している5コースがおすすめです。道中コースでは地形を見て判断してみてください。","スタートダッシュの加速時間中にCJを発動させる必要があります。一番加速時間の長いスタダを決めないと加速時間が足らずタイム短縮になりません。\n上手い人はCJの溜まるタイミングを感覚で掴んでいます。目でCJが溜まったことを確認してません。"],
         [2,"マリオブラザーズサーキット",3,"左看板CJタイヤ越え","スタートライン周辺にある左の看板目掛けてCJをすることで直後のタイヤを飛び越えます。\n基本的にはキノコで通るルートではあり、目の前にキノコ持ちの敵がいる場合はその人がタイヤを崩してくれる場合も多いので、そんなに優先度は高くないのかもしれません。","「Luigi TIRES」看板の「E」を目印にしています。CJの解放タイミングは看板にぶつかる寸前。\nスタダ直後と2周目以降の場合で両方練習しましょう。後者はやや難しいです。\nCJ後に看板にぶつかると着地時の加速がなくなるので、空中でJAを入れなおすのを忘れないようにしましょう。"],
@@ -787,7 +815,14 @@
       ];
 
       const TECHNIQUES = TECH_RAW.map(([id, course, diff, title, desc, tips, vid]) => ({
-        id, course, diff, title, desc, tips, vid: vid || MAIN_VIDEO_ID
+        id,
+        course,
+        diff,
+        title,
+        desc,
+        tips,
+        vid: vid || MAIN_VIDEO_ID,
+        defaultSec: vid ? 0 : (COURSE_CHAPTER_SEC[course] || 0)
       }));
 
       const toastEl = document.getElementById('toast');
@@ -1318,22 +1353,28 @@
       const techListEl = document.getElementById('techList');
       const techDetailTitleEl = document.getElementById('techDetailTitle');
       const techYoutubeDirectLink = document.getElementById('techYoutubeDirectLink');
+      const playCourseChapterBtn = document.getElementById('playCourseChapterBtn');
       const ytIframe = document.getElementById('ytIframe');
       const techTimeInput = document.getElementById('techTimeInput');
       const saveTechTimeBtn = document.getElementById('saveTechTimeBtn');
+      const resetTechTimeBtn = document.getElementById('resetTechTimeBtn');
       const detailDoneCheckbox = document.getElementById('detailDoneCheckbox');
       const techDescText = document.getElementById('techDescText');
       const techTipsText = document.getElementById('techTipsText');
-      const chapterImportBox = document.getElementById('chapterImportBox');
-      const chapterPasteArea = document.getElementById('chapterPasteArea');
 
       function loadJsonObj(key) {
         try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : {}; } catch { return {}; }
       }
       let techDoneMap = loadJsonObj(TECH_PROGRESS_KEY);
       let techTimeMap = loadJsonObj(TECH_TIMES_KEY);
-      let selectedTechCourseFilter = 'ALL';
+      let selectedTechCourseFilter = 'ALL'; // 'ALL', 'INTRO', or section.key
+      let sectionKindFilter = 'all'; // 'all', 'course', 'route'
       let activeTechId = 1;
+      let currentVideoState = { vid: MAIN_VIDEO_ID, sec: 0 };
+
+      function getTechStartSec(tech) {
+        return typeof techTimeMap[tech.id] === 'number' ? techTimeMap[tech.id] : tech.defaultSec;
+      }
 
       function parseTimeToSec(str) {
         const s = String(str || '').trim();
@@ -1347,7 +1388,7 @@
       }
 
       function formatSec(sec) {
-        if (!sec || sec <= 0) return '';
+        if (sec === undefined || sec === null || sec < 0) return '0:00';
         const h = Math.floor(sec / 3600);
         const m = Math.floor((sec % 3600) / 60);
         const s = sec % 60;
@@ -1355,6 +1396,14 @@
       }
 
       function renderStars(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
+
+      function setPlayerSource(vid, sec, autoPlay) {
+        currentVideoState = { vid, sec };
+        const startParam = sec > 0 ? `&start=${sec}` : '';
+        const autoplayParam = autoPlay ? '&autoplay=1' : '';
+        ytIframe.src = `https://www.youtube.com/embed/${vid}?rel=0${startParam}${autoplayParam}`;
+        techYoutubeDirectLink.href = `https://www.youtube.com/watch?v=${vid}${sec > 0 ? '&t=' + sec + 's' : ''}`;
+      }
 
       function renderTechDashboard() {
         const total = TECHNIQUES.length;
@@ -1382,24 +1431,84 @@
 
       function renderTechCourseMap() {
         techCourseMapEl.innerHTML = '';
-        COURSES.filter(c => c.cat === 'world').forEach(c => {
-          const cTechs = TECHNIQUES.filter(t => t.course === c.name);
+        TECH_SECTIONS.forEach(secObj => {
+          if (sectionKindFilter === 'course' && secObj.kind !== 'course') return;
+          if (sectionKindFilter === 'route' && secObj.kind !== 'route') return;
+
+          const cInfo = COURSE_MAP.get(secObj.key);
+          const cTechs = secObj.key === 'INTRO' ? [] : TECHNIQUES.filter(t => t.course === secObj.key);
           const done = cTechs.filter(t => Boolean(techDoneMap[t.id])).length;
-          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'course-node';
-          if (selectedTechCourseFilter === c.name) btn.classList.add('is-start');
-          if (cTechs.length === 0) btn.classList.add('dimmed');
-          const thumb = document.createElement('div'); thumb.className = 'node-thumb'; thumb.style.background = c.bg; thumb.textContent = c.icon;
-          btn.appendChild(thumb);
-          const body = document.createElement('div'); body.className = 'node-body';
-          const nameEl = document.createElement('span'); nameEl.className = 'node-name'; nameEl.textContent = c.name; body.appendChild(nameEl);
-          const meta = document.createElement('span'); meta.className = 'node-meta'; meta.textContent = cTechs.length > 0 ? `${done}/${cTechs.length} 習得` : '該当なし'; body.appendChild(meta);
-          if (cTechs.length > 0) {
-            const pBar = document.createElement('div'); pBar.className = 'node-prog-bar';
-            const pFill = document.createElement('div'); pFill.className = 'node-prog-fill'; pFill.style.width = `${Math.round((done / cTechs.length) * 100)}%`;
-            pBar.appendChild(pFill); body.appendChild(pBar);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'course-node';
+          if (selectedTechCourseFilter === secObj.key) btn.classList.add('is-start');
+
+          const thumb = document.createElement('div');
+          thumb.className = 'node-thumb';
+          thumb.style.background = secObj.bg || (cInfo ? cInfo.bg : 'var(--surface-3)');
+          thumb.textContent = secObj.icon || (cInfo ? cInfo.icon : '🎬');
+
+          if (secObj.kind === 'route') {
+            const ver = document.createElement('span');
+            ver.className = 'node-thumb-ver';
+            ver.textContent = '道中';
+            thumb.appendChild(ver);
           }
+
+          const timeBadge = document.createElement('span');
+          timeBadge.className = 'node-thumb-time';
+          timeBadge.textContent = formatSec(secObj.sec);
+          thumb.appendChild(timeBadge);
+
+          btn.appendChild(thumb);
+
+          const body = document.createElement('div');
+          body.className = 'node-body';
+          const nameEl = document.createElement('span');
+          nameEl.className = 'node-name';
+          nameEl.textContent = secObj.label;
+          body.appendChild(nameEl);
+
+          const meta = document.createElement('span');
+          meta.className = 'node-meta';
+          meta.textContent = secObj.key === 'INTRO' ? '00:00〜 導入' : `${done}/${cTechs.length} 習得`;
+          body.appendChild(meta);
+
+          if (cTechs.length > 0) {
+            const pBar = document.createElement('div');
+            pBar.className = 'node-prog-bar';
+            const pFill = document.createElement('div');
+            pFill.className = 'node-prog-fill';
+            pFill.style.width = `${Math.round((done / cTechs.length) * 100)}%`;
+            pBar.appendChild(pFill);
+            body.appendChild(pBar);
+          }
+
           btn.appendChild(body);
-          btn.addEventListener('click', () => { selectedTechCourseFilter = c.name; renderTechCourseMap(); renderTechList(); });
+          btn.addEventListener('click', () => {
+            selectedTechCourseFilter = secObj.key;
+            renderTechCourseMap();
+            if (secObj.key === 'INTRO') {
+              // 「はじめに」選択時は0:00から即再生し、一覧は全件表示のまま
+              techDetailTitleEl.textContent = '3. はじめに（0:00〜）';
+              techDescText.textContent = '動画の導入・テクニック全体についての説明パート（0:00〜0:59）を再生します。';
+              techTipsText.textContent = '各コースのサムネイルをクリックすると、タイムテーブルの該当箇所からそのまま再生できます。';
+              techTimeInput.value = '0:00';
+              playCourseChapterBtn.style.display = 'none';
+              setPlayerSource(MAIN_VIDEO_ID, 0, true);
+              renderTechList();
+              return;
+            }
+            renderTechList();
+            // 該当コースの先頭テクニックを自動選択し、タイムテーブルの該当秒数から即再生！
+            const firstTech = TECHNIQUES.find(t => t.course === secObj.key);
+            if (firstTech) {
+              selectTechnique(firstTech.id, true, secObj.sec);
+            } else {
+              setPlayerSource(MAIN_VIDEO_ID, secObj.sec, true);
+            }
+          });
           techCourseMapEl.appendChild(btn);
         });
       }
@@ -1407,13 +1516,12 @@
       function renderTechList() {
         const dFilter = techDiffFilterEl.value; const sFilter = techStatusFilterEl.value;
         const baseList = TECHNIQUES.filter(t => {
-          if (selectedTechCourseFilter === 'ALL') return true;
-          if (selectedTechCourseFilter === 'COMMON') return t.course === '全コース共通';
-          if (selectedTechCourseFilter === 'ROUTE') return t.course.startsWith('道中:');
+          if (selectedTechCourseFilter === 'ALL' || selectedTechCourseFilter === 'INTRO') return true;
           return t.course === selectedTechCourseFilter;
         });
         const baseDone = baseList.filter(t => Boolean(techDoneMap[t.id])).length;
-        const labelName = selectedTechCourseFilter === 'ALL' ? '全コース' : selectedTechCourseFilter === 'COMMON' ? '全コース共通' : selectedTechCourseFilter === 'ROUTE' ? '道中ルート' : selectedTechCourseFilter;
+        const secObj = TECH_SECTIONS.find(s => s.key === selectedTechCourseFilter);
+        const labelName = selectedTechCourseFilter === 'ALL' || selectedTechCourseFilter === 'INTRO' ? '全コース' : (secObj ? secObj.label : selectedTechCourseFilter);
         techListTitleEl.textContent = `2. テクニック一覧: ${labelName}`;
         techCourseProgLabelEl.textContent = `進捗: ${baseDone} / ${baseList.length} (${baseList.length ? Math.round((baseDone / baseList.length) * 100) : 0}%)`;
 
@@ -1446,15 +1554,18 @@
           const subRow = document.createElement('div'); subRow.style.cssText = 'display:flex; align-items:center; gap:8px; margin-top:2px; font-size:0.74rem;';
           const starSpan = document.createElement('span'); starSpan.className = 'stars'; starSpan.textContent = renderStars(t.diff);
           const courseTag = document.createElement('span'); courseTag.className = 'tech-course-tag'; courseTag.textContent = t.course;
-          subRow.appendChild(starSpan); subRow.appendChild(courseTag);
-          if (techTimeMap[t.id]) { const timeTag = document.createElement('span'); timeTag.style.color = 'var(--start)'; timeTag.textContent = `⏱ ${formatSec(techTimeMap[t.id])}`; subRow.appendChild(timeTag); }
+          const timeTag = document.createElement('span'); timeTag.style.color = 'var(--start)';
+          const sec = getTechStartSec(t);
+          timeTag.textContent = t.vid !== MAIN_VIDEO_ID ? '🎬 個別動画' : `⏱ ${formatSec(sec)}`;
+          subRow.appendChild(starSpan); subRow.appendChild(courseTag); subRow.appendChild(timeTag);
           info.appendChild(titleRow); info.appendChild(subRow); row.appendChild(cb); row.appendChild(info);
           row.addEventListener('click', () => selectTechnique(t.id, true));
           techListEl.appendChild(row);
         });
       }
 
-      function selectTechnique(id, autoPlay) {
+      // forceChapterSec が渡された場合（コースサムネ選択時）は本編チャプター時刻から再生する
+      function selectTechnique(id, autoPlay, forceChapterSec) {
         const tech = TECHNIQUES.find(t => t.id === id);
         if (!tech) return;
         activeTechId = id;
@@ -1463,65 +1574,46 @@
         techTipsText.textContent = tech.tips;
         detailDoneCheckbox.checked = Boolean(techDoneMap[tech.id]);
 
-        const savedSec = techTimeMap[tech.id] || 0;
-        techTimeInput.value = savedSec > 0 ? formatSec(savedSec) : '';
-
-        const startParam = savedSec > 0 ? `&start=${savedSec}` : '';
-        const autoplayParam = autoPlay ? '&autoplay=1' : '';
-        ytIframe.src = `https://www.youtube.com/embed/${tech.vid}?rel=0${startParam}${autoplayParam}`;
-        techYoutubeDirectLink.href = `https://www.youtube.com/watch?v=${tech.vid}${savedSec > 0 ? '&t=' + savedSec + 's' : ''}`;
+        if (typeof forceChapterSec === 'number') {
+          techTimeInput.value = formatSec(forceChapterSec);
+          playCourseChapterBtn.style.display = 'none';
+          setPlayerSource(MAIN_VIDEO_ID, forceChapterSec, autoPlay);
+        } else {
+          const sec = getTechStartSec(tech);
+          techTimeInput.value = sec > 0 ? formatSec(sec) : '0:00';
+          if (tech.vid !== MAIN_VIDEO_ID) {
+            playCourseChapterBtn.style.display = 'inline-flex';
+            playCourseChapterBtn.onclick = () => {
+              const chSec = COURSE_CHAPTER_SEC[tech.course] || 1341;
+              setPlayerSource(MAIN_VIDEO_ID, chSec, true);
+              showToast(`本編動画 ${formatSec(chSec)}〜 を再生します`);
+            };
+          } else {
+            playCourseChapterBtn.style.display = 'none';
+          }
+          setPlayerSource(tech.vid, sec, autoPlay);
+        }
         renderTechList();
       }
 
       document.getElementById('openPopupVideoBtn').addEventListener('click', () => {
-        const tech = TECHNIQUES.find(t => t.id === activeTechId);
-        if (!tech) return;
-        const savedSec = techTimeMap[tech.id] || 0;
-        const url = `https://www.youtube.com/watch?v=${tech.vid}${savedSec > 0 ? '&t=' + savedSec + 's' : ''}`;
+        const url = `https://www.youtube.com/watch?v=${currentVideoState.vid}${currentVideoState.sec > 0 ? '&t=' + currentVideoState.sec + 's' : ''}`;
         window.open(url, 'mkw_yt_popup', 'width=854,height=520,menubar=no,toolbar=no,location=no');
       });
 
       saveTechTimeBtn.addEventListener('click', () => {
         const sec = parseTimeToSec(techTimeInput.value);
-        if (sec > 0) techTimeMap[activeTechId] = sec; else delete techTimeMap[activeTechId];
+        techTimeMap[activeTechId] = sec;
         localStorage.setItem(TECH_TIMES_KEY, JSON.stringify(techTimeMap));
         selectTechnique(activeTechId, true);
-        showToast(`【${activeTechId}】の開始位置を ${formatSec(sec) || '0:00'} に保存しました`);
+        showToast(`【${activeTechId}】の開始位置を ${formatSec(sec)} に保存しました`);
       });
 
-      document.getElementById('toggleChapterImportBtn').addEventListener('click', () => {
-        chapterImportBox.style.display = chapterImportBox.style.display === 'flex' ? 'none' : 'flex';
-      });
-      document.getElementById('closeChapterImportBtn').addEventListener('click', () => {
-        chapterImportBox.style.display = 'none';
-      });
-
-      document.getElementById('runChapterImportBtn').addEventListener('click', () => {
-        const text = chapterPasteArea.value;
-        const lines = text.split(/\r?\n/);
-        let matched = 0;
-        lines.forEach(line => {
-          const timeMatch = line.match(/(\d{1,2}:)?\d{1,2}:\d{2}/);
-          if (!timeMatch) return;
-          const sec = parseTimeToSec(timeMatch[0]);
-          const rest = line.replace(timeMatch[0], '');
-          // 【12】や (12) や 行頭の数字 12 などを抽出
-          const numMatch = rest.match(/【\s*(\d{1,3})\s*】|\(\s*(\d{1,3})\s*\)|^\s*[-・]?\s*(\d{1,3})\b/);
-          if (!numMatch) return;
-          const id = parseInt(numMatch[1] || numMatch[2] || numMatch[3], 10);
-          if (id >= 1 && id <= 135) {
-            techTimeMap[id] = sec;
-            matched++;
-          }
-        });
-        if (matched > 0) {
-          localStorage.setItem(TECH_TIMES_KEY, JSON.stringify(techTimeMap));
-          selectTechnique(activeTechId, false);
-          chapterImportBox.style.display = 'none';
-          showToast(`${matched}件のテクニックに開始秒数を一括反映しました！`);
-        } else {
-          showToast('番号と時刻(例: 1:23 【1】)が見つかりませんでした');
-        }
+      resetTechTimeBtn.addEventListener('click', () => {
+        delete techTimeMap[activeTechId];
+        localStorage.setItem(TECH_TIMES_KEY, JSON.stringify(techTimeMap));
+        selectTechnique(activeTechId, true);
+        showToast(`【${activeTechId}】をチャプター初期位置に戻しました`);
       });
 
       detailDoneCheckbox.addEventListener('change', () => {
@@ -1530,9 +1622,9 @@
         renderTechDashboard(); renderTechCourseMap(); renderTechList();
       });
 
-      document.getElementById('techShowAllBtn').addEventListener('click', () => { selectedTechCourseFilter = 'ALL'; renderTechCourseMap(); renderTechList(); });
-      document.getElementById('techShowCommonBtn').addEventListener('click', () => { selectedTechCourseFilter = 'COMMON'; renderTechCourseMap(); renderTechList(); });
-      document.getElementById('techShowRouteBtn').addEventListener('click', () => { selectedTechCourseFilter = 'ROUTE'; renderTechCourseMap(); renderTechList(); });
+      document.getElementById('techShowAllBtn').addEventListener('click', () => { sectionKindFilter = 'all'; selectedTechCourseFilter = 'ALL'; renderTechCourseMap(); renderTechList(); });
+      document.getElementById('techShowCourseTabBtn').addEventListener('click', () => { sectionKindFilter = 'course'; renderTechCourseMap(); });
+      document.getElementById('techShowRouteTabBtn').addEventListener('click', () => { sectionKindFilter = 'route'; renderTechCourseMap(); });
       techDiffFilterEl.addEventListener('change', renderTechList);
       techStatusFilterEl.addEventListener('change', renderTechList);
 
